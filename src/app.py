@@ -7,8 +7,8 @@ from PIL import Image
 from database import salvarR, historico
 
 #sempre colocar a chave da API aqui e fica tudo tranquilo
-api_key = st.secrets["AIzaSyBm6gzUm-n9AM5gj55JQ5_f4iRQ1_r8S5k"]
-genai.configure(api_key= api_key)
+api_key = st.secrets["API_KEY_GEMINI"]
+genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
 if "API_KEY_GEMINI" in st.secrets:
