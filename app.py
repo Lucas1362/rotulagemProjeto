@@ -7,7 +7,7 @@ from database import salvarR
 from database import salvarR, historico
 
 #sempre colocar a chave da API aqui e fica tudo tranquilo
-genai.configure(api_key="AIzaSyDGA-LmRDs3gnjXYUZgd1WMDWBcGp8vlN8")
+genai.configure(api_key="A")
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
 
