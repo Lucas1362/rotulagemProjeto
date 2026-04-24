@@ -49,12 +49,13 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento)
 aba_auditoria, aba_lei, aba_historico = st.tabs(["Auditoria dos rotulos", "Base legal segundo a ANVISA", "Histórico e Métricas"])
 with aba_auditoria:
     st.subheader("Coleta e Analise dos Dados")
-    tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
-    foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png"])
 
+    if "chave_foto" not in st.session_state:
+        st.session_state.chave_foto = 0
+    tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
     produtoPuro = st.checkbox("🟢 Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
 
-
+    foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png"], key=str(st.session_state.chave_foto))
     if foto is not None:
         
         imagem = Image.open(foto)
@@ -63,7 +64,14 @@ with aba_auditoria:
             with st.spinner("Extraindo dados..."):
                 instrucao = """
                 Você é um assistente de extração de dados de tabelas nutricionais.
-                A partir da imagem fornecida, extraia as informações e retorne ESTRITAMENTE um JSON válido.
+                - Obtenha com base na formato a categoria do produto
+                
+                REGRA DE OURO PARA EVITAR ARREDONDAMENTOS: 
+                Verifique se a imagem possui uma coluna com valores para "100g" ou "100ml". 
+                - SE SIM: Ignore completamente a coluna da porção. Extraia ESTRITAMENTE os valores correspondentes à coluna de 100g/100ml e preencha o campo "porcao_gramas" com o número 100.
+                - SE NÃO: Extraia os valores da coluna da porção principal normalmente.
+                
+                A partir da imagem fornecida, retorne ESTRITAMENTE um JSON válido.
                 Não inclua nenhum texto antes ou depois das chaves. Use a seguinte estrutura:
                 {
                     "nome_do_alimento": "Nome do produto se houver",
@@ -103,6 +111,12 @@ with aba_auditoria:
                     else:
                         st.success("✅ O produto está dentro dos limites estabelecidos pela ANVISA.")
                         status_final = "APROVADO"
+
+                    st.divider()
+                    st.write("Processo concluido e salvo!")
+                    if st.button("Deseja realizar uma nova auditoria ?", use_container_width=True):
+                        st.session_state.chave_foto += 1
+                        st.rerun()
 
                     salvarR(
                         nome = dados.get('nome_do_alimento', 'Desconhecido'),
@@ -164,14 +178,14 @@ with aba_historico:
         
         col1, col2, col3, col4 = st.columns(4)
         col1.metric("Total de Análises", total_analises)
-        col2.metric("✅ Aprovados", aprovados)
-        col3.metric("🚨 Reprovados", reprovados)
-        col4.metric("🟢 Isentos", isentos)
-        
+        col2.metric("Aprovados", aprovados)
+        col3.metric("Reprovados", reprovados)
+        col4.metric("Isentos", isentos)
         st.divider()
         
         # --- TABELA INTERATIVA ---
-        st.subheader("📋 Registro Detalhado")
+        st.subheader("📋 Registro")
+
         # O st.dataframe cria uma tabela nativa onde você pode ordenar as colunas com cliques
         st.dataframe(df, width="stretch", hide_index=True)
         
