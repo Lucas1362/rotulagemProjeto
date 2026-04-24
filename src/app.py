@@ -3,11 +3,10 @@ import google.generativeai as genai
 import json
 import pandas as pd
 from PIL import Image
-from database import salvarR
 from database import salvarR, historico
 
 #sempre colocar a chave da API aqui e fica tudo tranquilo
-genai.configure(api_key="A")
+genai.configure(api_key="AIzaSyBm6gzUm-n9AM5gj55JQ5_f4iRQ1_r8S5k")
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
 
