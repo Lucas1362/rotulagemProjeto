@@ -3,6 +3,8 @@ import google.generativeai as genai
 import json
 from PIL import Image
 from database import salvarR
+from database import salvarR, historico
+
 #sempre colocar a chave da API aqui e fica tudo tranquilo
 genai.configure(api_key="AIzaSyDGA-LmRDs3gnjXYUZgd1WMDWBcGp8vlN8")
 modelo = genai.GenerativeModel("gemini-2.5-flash")
@@ -43,8 +45,7 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento)
     return alertas
 
 
-aba_auditoria, aba_lei = st.tabs(["Auditoria dos rotulos", "Base legal segundo a ANVISA"])
-
+aba_auditoria, aba_lei, aba_historico = st.tabs(["Auditoria dos rotulos", "Base legal segundo a ANVISA", "Histórico e Métricas"])
 with aba_auditoria:
     st.subheader("Coleta e Analise dos Dados")
     tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
@@ -143,4 +144,43 @@ with aba_lei:
     st.divider()
     st.write("**OBS: Produtos em pó ou desidratados que requerem adição de agua (ex: suco em pó, sopas) devem ser avaliados com base no estado fisico** '**pronto para consumo**'. ")
 
+with aba_historico:
+    st.header("Painel de Inteligência e Histórico")
+    st.write("Acompanhe o registro de todas as auditorias salvas no banco de dados.")
     
+    # 1. Aciona a função do database.py para buscar os dados
+    dados_banco = historico()
+    
+    if len(dados_banco) > 0:
+        # 2. Converte a lista do banco em um DataFrame do Pandas (Planilha virtual)
+        df = pd.DataFrame(dados_banco)
+        
+        # --- CARDS DE MÉTRICAS ---
+        # O Pandas permite filtrar os dados quase como uma query de SQL
+        total_analises = len(df)
+        aprovados = len(df[df["Status"] == "APROVADO"])
+        reprovados = len(df[df["Status"] == "REPROVADO"])
+        isentos = len(df[df["Status"] == "ISENTO"])
+        
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Total de Análises", total_analises)
+        col2.metric("✅ Aprovados", aprovados)
+        col3.metric("🚨 Reprovados", reprovados)
+        col4.metric("🟢 Isentos", isentos)
+        
+        st.divider()
+        
+        # --- TABELA INTERATIVA ---
+        st.subheader("📋 Registro Detalhado")
+        # O st.dataframe cria uma tabela nativa onde você pode ordenar as colunas com cliques
+        st.dataframe(df, use_container_width=True, hide_index=True)
+        
+        # --- GRÁFICO AUTOMÁTICO ---
+        st.subheader("📈 Visão Geral de Status")
+        # O value_counts() soma quantos itens têm em cada categoria de status e joga num gráfico
+        contagem_status = df["Status"].value_counts()
+        st.bar_chart(contagem_status)
+        
+    else:
+        # Se a lista voltar vazia, ele avisa o usuário elegantemente
+        st.info("Nenhuma auditoria registrada no banco de dados ainda. Vá na aba de Auditoria e faça o primeiro teste!")

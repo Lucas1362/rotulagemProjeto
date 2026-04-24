@@ -34,3 +34,25 @@ def salvarR(nome, status, sodio, gordura):
         print(f"Erro ao tentar salvar :/. {e}")
     finally:
         session.close()
+
+def historico():
+    try:
+        session = Session()
+        registros = session.query(Auditoria).all()
+
+        dados = []
+        for i in registros:
+            dados.append({
+                "Id": r.id,
+                "Produto": r.produto,
+                "Status": r.status,
+                "Sódio (mg)": r.sodio,
+                "Gordura (g)": r.gordura,
+                "Data": r.dara_analise.strftime("%d/%m/%Y %H:%M")
+            })
+        return dados
+    except Exception as e:
+        print(f"Erro ao buscar os dados: {e}")
+        return[]
+    finally:
+        session.close()
