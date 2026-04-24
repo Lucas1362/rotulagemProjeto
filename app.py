@@ -2,7 +2,7 @@ import streamlit as st
 import google.generativeai as genai
 import json
 from PIL import Image
-
+from database import salvarR
 #sempre colocar a chave da API aqui e fica tudo tranquilo
 genai.configure(api_key="AIzaSyDGA-LmRDs3gnjXYUZgd1WMDWBcGp8vlN8")
 modelo = genai.GenerativeModel("gemini-2.5-flash")
@@ -93,13 +93,22 @@ with aba_auditoria:
                     
                     if "ISENTO" in resultado_anvisa:
                         st.success("✅ **PRODUTO ISENTO:** Por ser um ingrediente básico/puro, a legislação não exige a Lupa Frontal, independente dos valores nutricionais.")
+                        status_final = "ISENTO"
                     elif len(resultado_anvisa) > 0:
                         st.error("🚨 ALERTA: O produto necessita da lupa frontal!")
                         for alerta in resultado_anvisa:
                             st.warning(alerta)
+                        status_final = "REPROVADO"
                     else:
                         st.success("✅ O produto está dentro dos limites estabelecidos pela ANVISA.")
+                        status_final = "APROVADO"
 
+                    salvarR(
+                        nome = dados.get('nome_do_alimento', 'Desconhecido'),
+                        status = status_final,
+                        sodio = dados.get('sodio_mg', 0),
+                        gordura= dados.get('gordura_saturada_g', 0)
+                    )
 
                     st.write(f"**Produto:** {dados.get('nome_do_alimento', 'Não identificado na tabela')}")
                     

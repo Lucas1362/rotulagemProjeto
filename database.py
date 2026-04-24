@@ -1,0 +1,36 @@
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+from datetime import datetime
+
+motor = create_engine('sqlite:///auditorias.db')
+Base = declarative_base()
+
+class Auditoria(Base):
+    __tablename__='historico_auditorias'
+    id = Column(Integer, primary_key=True)
+    produto = Column(String)
+    status = Column(String)
+    sodio = Column(Float)
+    gordura = Column(Float)
+    data_analise = Column(DateTime, default=datetime.now)
+
+
+Base.metadata.create_all(motor)
+Session = sessionmaker(bind=motor)
+
+def salvarR(nome, status, sodio, gordura):
+    try:
+        session = Session()
+        nova_auditoria = Auditoria(
+            produto=nome,
+            status = status,
+            sodio = sodio,
+            gordura = gordura
+        )
+        session.add(nova_auditoria)
+        session.commit()
+    except Exception as e:
+        print(f"Erro ao tentar salvar :/. {e}")
+    finally:
+        session.close()
