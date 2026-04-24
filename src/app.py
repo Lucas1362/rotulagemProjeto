@@ -2,11 +2,13 @@ import streamlit as st
 import google.generativeai as genai
 import json
 import pandas as pd
+import os
 from PIL import Image
 from database import salvarR, historico
 
 #sempre colocar a chave da API aqui e fica tudo tranquilo
-genai.configure(api_key="AIzaSyBm6gzUm-n9AM5gj55JQ5_f4iRQ1_r8S5k")
+api_key = st.secrets["AIzaSyBm6gzUm-n9AM5gj55JQ5_f4iRQ1_r8S5k"]
+genai.configure(api_key= api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
 
