@@ -3,16 +3,17 @@ import google.generativeai as genai
 import json
 from PIL import Image
 
-# 1. Configurando a API (🚨 USE UMA CHAVE NOVA AQUI E NÃO COMPARTILHE!)
+#sempre colocar a chave da API aqui e fica tudo tranquilo
 genai.configure(api_key="AIzaSyDGA-LmRDs3gnjXYUZgd1WMDWBcGp8vlN8")
-
-# Inicializando o modelo do Gemini corretamente
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
-# Config da pagina em si (Interface)
-st.set_page_config(page_title="Validação de Rótulos", page_icon=":art:", layout="centered")
 
-def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto):
+st.set_page_config(page_title="Validação de Rótulos", page_icon="./icons'/melancia.png", layout="centered")
+
+def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento):
+    if isento:
+        return ["ISENTO"]
+    
     if porcao == 0:
         return [] 
     
@@ -20,7 +21,7 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto):
     
     sodio_ref = sodio * multiplicador
     gordura_ref = gorduraSat * multiplicador
-    acucares_ref = acucaresAdd * multiplicador # CORREÇÃO 1: Nome da variável ajustado
+    acucares_ref = acucaresAdd * multiplicador
 
     alertas = []
 
@@ -49,8 +50,11 @@ with aba_auditoria:
     tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
     foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png"])
 
+    produtoPuro = st.checkbox("🟢 Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
+
+
     if foto is not None:
-        # CORREÇÃO 4: Faltava o comando para abrir a foto com a biblioteca PIL
+        
         imagem = Image.open(foto)
         st.image(imagem, caption="Tabela Nutricional em Análise", use_container_width=True)
         
@@ -83,16 +87,20 @@ with aba_auditoria:
                         sodio=dados.get("sodio_mg", 0),
                         gorduraSat=dados.get("gordura_saturada_g", 0),
                         acucaresAdd=dados.get("acucares_adicionados_g", 0),
-                        tipo_produto=tipoAlimento
+                        tipo_produto= tipoAlimento,
+                        isento = produtoPuro
                     )
                     
-                    if len(resultado_anvisa) > 0:
-                        st.error("ALERTA: O produto necessita da lupa frontal!")
+                    if "ISENTO" in resultado_anvisa:
+                        st.success("✅ **PRODUTO ISENTO:** Por ser um ingrediente básico/puro, a legislação não exige a Lupa Frontal, independente dos valores nutricionais.")
+                    elif len(resultado_anvisa) > 0:
+                        st.error("🚨 ALERTA: O produto necessita da lupa frontal!")
                         for alerta in resultado_anvisa:
                             st.warning(alerta)
                     else:
                         st.success("✅ O produto está dentro dos limites estabelecidos pela ANVISA.")
-                    
+
+
                     st.write(f"**Produto:** {dados.get('nome_do_alimento', 'Não identificado na tabela')}")
                     
                     col1, col2, col3 = st.columns(3)
@@ -122,5 +130,8 @@ with aba_lei:
     | **Gordura Saturada** | Maior ou igual a 6 g | Maior ou igual a 3 g |
     | **Sódio** | Maior ou igual a 600 mg | Maior ou igual a 300 mg |""")
 
+    st.warning("Em caso de mais duvidas, acesse as leis disponibilizadas no link a seguir: [**Anvisa**](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/perguntas-e-respostas-arquivos/rotulagem-nutricional_2a-edicao.pdf)")
     st.divider()
     st.write("**OBS: Produtos em pó ou desidratados que requerem adição de agua (ex: suco em pó, sopas) devem ser avaliados com base no estado fisico** '**pronto para consumo**'. ")
+
+    
