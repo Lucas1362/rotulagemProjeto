@@ -1,6 +1,7 @@
 import streamlit as st
 import google.generativeai as genai
 import json
+import pandas as pd
 from PIL import Image
 from database import salvarR
 from database import salvarR, historico
@@ -57,8 +58,7 @@ with aba_auditoria:
     if foto is not None:
         
         imagem = Image.open(foto)
-        st.image(imagem, caption="Tabela Nutricional em Análise", use_container_width=True)
-        
+        st.image(imagem, caption="Tabela Nutricional em Análise", width="stretch")
         if st.button("Extrair dados"):
             with st.spinner("Extraindo dados..."):
                 instrucao = """
@@ -173,7 +173,7 @@ with aba_historico:
         # --- TABELA INTERATIVA ---
         st.subheader("📋 Registro Detalhado")
         # O st.dataframe cria uma tabela nativa onde você pode ordenar as colunas com cliques
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
         
         # --- GRÁFICO AUTOMÁTICO ---
         st.subheader("📈 Visão Geral de Status")

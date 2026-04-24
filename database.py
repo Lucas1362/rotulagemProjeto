@@ -41,14 +41,14 @@ def historico():
         registros = session.query(Auditoria).all()
 
         dados = []
-        for i in registros:
+        for r in registros:
             dados.append({
                 "Id": r.id,
                 "Produto": r.produto,
                 "Status": r.status,
                 "Sódio (mg)": r.sodio,
                 "Gordura (g)": r.gordura,
-                "Data": r.dara_analise.strftime("%d/%m/%Y %H:%M")
+                "Data": r.data_analise.strftime("%d/%m/%Y %H:%M")
             })
         return dados
     except Exception as e:
