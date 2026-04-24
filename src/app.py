@@ -11,6 +11,11 @@ api_key = st.secrets["AIzaSyBm6gzUm-n9AM5gj55JQ5_f4iRQ1_r8S5k"]
 genai.configure(api_key= api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
+if "API_KEY_GEMINI" in st.secrets:
+    genai.configure(api_key=st.secrets["API_KEY_GEMINI"])
+else:
+    # Caso você ainda queira rodar no seu Fedora usando o .env
+    genai.configure(api_key=os.getenv("API_KEY_GEMINI"))
 
 st.set_page_config(page_title="Validação de Rótulos", page_icon="./icons'/melancia.png", layout="centered")
 
