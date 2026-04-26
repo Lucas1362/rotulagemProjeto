@@ -70,7 +70,7 @@ with aba_auditoria:
             with st.spinner("Extraindo dados..."):
                 instrucao = """
                 Você é um assistente de extração de dados de tabelas nutricionais.
-                - Obtenha com base na formato a categoria do produto, sem dizer a marca do produto, quero apenas a CATEGORIA
+                -na categoria do produto, sem dizer a marca do produto, quero apenas a CATEGORIA
                 
                 REGRA DE OURO PARA EVITAR ARREDONDAMENTOS: 
                 Verifique se a imagem possui uma coluna com valores para "100g" ou "100ml". 
