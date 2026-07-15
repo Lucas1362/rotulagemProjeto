@@ -18,10 +18,18 @@ modelo = genai.GenerativeModel("gemini-2.5-flash")
 if "API_KEY_GEMINI" in st.secrets:
     genai.configure(api_key=st.secrets["API_KEY_GEMINI"])
 else:
-    # Caso você ainda queira rodar no seu Fedora usando o .env
+    
     genai.configure(api_key=os.getenv("API_KEY_GEMINI"))
 
 st.set_page_config(page_title="Validação de Rótulos", page_icon="./icons'/melancia.png", layout="centered")
+
+def carregar_css():
+    caminho_css = os.path.join(os.path.dirname(__file__), "styles", "style.css")
+    if os.path.exists(caminho_css):
+        with open(caminho_css, "r") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+carregar_css()
 
 def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento):
     if isento:
