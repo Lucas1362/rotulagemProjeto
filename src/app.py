@@ -4,9 +4,13 @@ import json
 import pandas as pd
 import os
 from PIL import Image
+from pillow_heif import register_heif_opener  # Suporte a arquivos HEIC/HEIF
 from database import salvarR, historico
 
-#sempre colocar a chave da API aqui e fica tudo tranquilo
+# Registra o abridor HEIF para que o PIL (Pillow) funcione nativamente com formatos do iPhone
+register_heif_opener()
+
+# sempre colocar a chave da API aqui e fica tudo tranquilo
 api_key = st.secrets["API_KEY_GEMINI"]
 genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
@@ -61,7 +65,8 @@ with aba_auditoria:
     tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
     produtoPuro = st.checkbox("Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
 
-    foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png"], key=str(st.session_state.chave_foto))
+    # Adicionado "heic" e "heif" aos tipos aceitos no uploader
+    foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png", "heic", "heif"], key=str(st.session_state.chave_foto))
     if foto is not None:
         
         imagem = Image.open(foto)
@@ -172,11 +177,10 @@ with aba_historico:
     dados_banco = historico()
     
     if len(dados_banco) > 0:
-        # 2. Converte a lista do banco em um DataFrame do Pandas (Planilha virtual)
+        
         df = pd.DataFrame(dados_banco)
         
-        # --- CARDS DE MÉTRICAS ---
-        # O Pandas permite filtrar os dados quase como uma query de SQL
+        
         total_analises = len(df)
         aprovados = len(df[df["Status"] == "APROVADO"])
         reprovados = len(df[df["Status"] == "REPROVADO"])
