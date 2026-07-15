@@ -1,6 +1,6 @@
-/* Fundo escuro geral */
+/* Fundo escuro geral com uma leve textura gradiente para destacar o efeito de vidro */
 .stApp {
-    background-color: #0d0e15 !important;
+    background: radial-gradient(circle at top right, #161233 0%, #0d0e15 100%) !important;
     color: #e2e8f0 !important;
 }
 
@@ -11,12 +11,19 @@ h1, h2, h3, .stSubheader {
     font-family: 'Courier New', Courier, monospace !important;
 }
 
-/* Abas (Tabs) estilizadas */
+/* ==========================================================
+   🔮 EFEITO DE VIDRO (GLASSMORPHISM)
+   ========================================================== */
+
+/* Abas (Tabs) estilizadas em Vidro */
 .stTabs [data-baseweb="tab-list"] {
-    background-color: #161925 !important;
-    border-radius: 8px !important;
-    padding: 5px !important;
-    border: 1px solid #390099 !important; /* Roxo Escuro */
+    background: rgba(22, 25, 37, 0.45) !important; /* Fundo semi-transparente */
+    backdrop-filter: blur(12px) !important;        /* Desfoque do vidro */
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important; /* Borda fininha brilhante */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
@@ -31,44 +38,70 @@ h1, h2, h3, .stSubheader {
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.6) !important;
 }
 
-/* Botões customizados em Neon */
+/* Caixa de Upload de arquivos em Vidro */
+div[data-testid="stFileUploader"] {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Tabelas e Containers de Histórico em Vidro */
+div[data-testid="stDataFrame"], .stAlert {
+    background: rgba(22, 25, 37, 0.5) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Botões customizados em Neon translúcido */
 div.stButton > button {
-    background-color: #161925 !important;
+    background: rgba(57, 255, 20, 0.05) !important; /* Leve brilho verde de fundo */
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
     color: #39ff14 !important; /* Letras em Verde Neon */
-    border: 2px solid #39ff14 !important;
+    border: 1.5px solid rgba(57, 255, 20, 0.4) !important;
     border-radius: 8px !important;
-    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2) !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.1) !important;
     font-weight: bold !important;
     transition: all 0.3s ease !important;
     width: 100% !important;
 }
 
 div.stButton > button:hover {
-    background-color: #39ff14 !important;
+    background: #39ff14 !important;
     color: #0d0e15 !important; /* Inverte a cor no hover */
-    box-shadow: 0 0 20px rgba(57, 255, 20, 0.8) !important;
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.8) !important;
     border-color: #39ff14 !important;
 }
 
-/* Estilização dos Containers (Cards das métricas) */
+/* Estilização dos Containers das Métricas (Cards) em Vidro */
+div[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
 div[data-testid="stMetricValue"] {
     color: #00f5ff !important; /* Valores das métricas em Ciano Neon */
     text-shadow: 0 0 5px rgba(0, 245, 255, 0.5) !important;
-    font-size: 2rem !important;
+    font-size: 1.8rem !important;
 }
 
 div[data-testid="stMetricLabel"] {
     color: #94a3b8 !important;
 }
 
-/* Tabelas de registro do Histórico */
-div[data-testid="stDataFrame"] {
-    border: 1px solid #390099 !important;
-    border-radius: 8px !important;
-    background-color: #12131c !important;
-}
-
-/* Divisores customizados */
+/* Divisores translúcidos */
 hr {
-    border-color: #390099 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
 }
