@@ -59,7 +59,7 @@ with aba_auditoria:
     if "chave_foto" not in st.session_state:
         st.session_state.chave_foto = 0
     tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
-    produtoPuro = st.checkbox("🟢 Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
+    produtoPuro = st.checkbox("Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
 
     foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png"], key=str(st.session_state.chave_foto))
     if foto is not None:
@@ -110,7 +110,7 @@ with aba_auditoria:
                         st.success("✅ **PRODUTO ISENTO:** Por ser um ingrediente básico/puro, a legislação não exige a Lupa Frontal, independente dos valores nutricionais.")
                         status_final = "ISENTO"
                     elif len(resultado_anvisa) > 0:
-                        st.error("🚨 ALERTA: O produto necessita da lupa frontal!")
+                        st.error("ALERTA: O produto necessita da lupa frontal!")
                         for alerta in resultado_anvisa:
                             st.warning(alerta)
                         status_final = "REPROVADO"
