@@ -16,6 +16,28 @@
     --shadow-soft: rgba(0, 0, 0, 0.28);
 }
 
+
+
+header[data-testid="stHeader"] {
+    background: rgba(30, 15, 60, 0.45) !important; /* Roxo translúcido */
+    backdrop-filter: blur(14px) !important;       /* Efeito vidro fosco */
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(157, 78, 221, 0.25) !important; /* Borda sutil com glow roxo */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+    z-index: 99999 !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+/* Garante que os ícones do menu lateral do Streamlit fiquem legíveis */
+header[data-testid="stHeader"] button, 
+header[data-testid="stHeader"] svg {
+    color: #00f5ff !important; /* Ciano Neon nos botões do header */
+}
+
+/* Espaçamento superior da página para o conteúdo não começar escondido */
+.block-container {
+    padding-top: 5rem !important;
+}
 /* Fundo escuro geral com uma leve textura gradiente para destacar o efeito de vidro */
 .stApp {
     background: radial-gradient(circle at top right, rgba(31, 41, 55, 0.9) 0%, rgba(8, 13, 24, 1) 52%, #050a12 100%) !important;
