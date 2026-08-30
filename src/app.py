@@ -1,25 +1,27 @@
 import streamlit as st
 import google.generativeai as genai
 import json
-import pandas as pd
 import os
+import pandas as pd
 from PIL import Image
 from pillow_heif import register_heif_opener
 from database import salvarR, historico
 
+# Suporte a imagens HEIC/HEIF, comuns em tabelas nutricionais capturadas por celular.
 register_heif_opener()
 
-api_key = st.secrets["API_KEY_GEMINI"]
+# Configuração da API Gemini usando segredo do projeto ou variável de ambiente.
+api_key = st.secrets.get("API_KEY_GEMINI") or os.getenv("API_KEY_GEMINI")
+if not api_key:
+    st.error("Chave da API Gemini não encontrada. Configure a variável de ambiente ou o arquivo de secrets.")
+    st.stop()
+
 genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
-if "API_KEY_GEMINI" in st.secrets:
-    genai.configure(api_key=st.secrets["API_KEY_GEMINI"])
-else:
-    genai.configure(api_key=os.getenv("API_KEY_GEMINI"))
-
 st.set_page_config(page_title="Validação de Rótulos", page_icon="🧪", layout="centered")
 
+# Carrega a folha de estilos personalizada para manter a identidade visual do app.
 def carregar_css():
     caminho_css = os.path.join(os.path.dirname(__file__), "styles", "style.css")
     if os.path.exists(caminho_css):
@@ -28,6 +30,7 @@ def carregar_css():
 
 carregar_css()
 
+# Avalia se o produto está dentro dos limites da ANVISA para sódio, gordura saturada e açúcares.
 def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento):
     if isento:
         return {"status": "ISENTO", "alertas": [], "limites": {}, "valores_ref": {}}
@@ -67,8 +70,9 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento)
     }
 
 # ==========================================================
-# 🎨 COMPONENTES VISUAIS (HTML / CSS)
+# 🎨 COMPONENTES VISUAIS DE ANÁLISE E INTERPRETAÇÃO
 # ==========================================================
+# Exibe o indicador visual da 'lupa frontal' da ANVISA, destacando os nutrientes fora do limite.
 def renderizar_lupa_frontal(alertas, isento):
     if isento:
         st.info("ℹ️ **Produto Isento de Lupa Frontal** conforme legislação da ANVISA.")
@@ -90,6 +94,7 @@ def renderizar_lupa_frontal(alertas, isento):
     """
     st.markdown(html, unsafe_allow_html=True)
 
+# Monta uma barra de progresso para comparar o valor do nutriente com o limite regulatório.
 def renderizar_barra_limite(nutriente, valor_atual, limite, unidade):
     porcentagem = min((valor_atual / limite) * 100, 100) if limite > 0 else 0
     cor_barra = "#ff0055" if valor_atual >= limite else "#39ff14"
@@ -108,23 +113,27 @@ def renderizar_barra_limite(nutriente, valor_atual, limite, unidade):
     st.markdown(html, unsafe_allow_html=True)
 
 
+# Estrutura principal do app em abas: auditoria, base legal e histórico.
 aba_auditoria, aba_lei, aba_historico = st.tabs(["Auditoria dos rótulos", "Base legal segundo a ANVISA", "Histórico e Métricas"])
 
 with aba_auditoria:
     st.subheader("⚡ Coleta e Análise dos Dados")
 
+    # Mantém o estado do upload para permitir nova análise sem conflito de keys.
     if "chave_foto" not in st.session_state:
         st.session_state.chave_foto = 0
+
     tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
     produtoPuro = st.checkbox("Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Manteiga, Sal, Açúcar puro)")
 
+    # Recebe a imagem da tabela nutricional e prepara a análise com IA.
     foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png", "heic", "heif"], key=str(st.session_state.chave_foto))
     if foto is not None:
         imagem = Image.open(foto)
         st.image(imagem, caption="Tabela Nutricional em Análise", width="stretch")
         
         if st.button("Extrair dados e Auditar", use_container_width=True):
-            with st.spinner("Extraindo dados com IA..."):
+            with st.spinner("Extraindo dados..."):
                 instrucao = """
                 Você é um assistente de extração de dados de tabelas nutricionais.
                 -na categoria do produto, sem dizer a marca do produto, quero apenas a CATEGORIA

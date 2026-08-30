@@ -1,260 +1,219 @@
-:root {
-    --bg-base: #080d18;
-    --bg-panel: rgba(17, 24, 39, 0.82);
-    --bg-panel-strong: rgba(13, 17, 26, 0.96);
-    --cyan: #67e8f9;
-    --cyan-strong: #00f5ff;
-    --green: #5ef2a7;
-    --green-strong: #39ff14;
-    --violet: #b07cff;
-    --pink: #ff5ea8;
-    --red: #ff5d73;
-    --amber: #ffb703;
-    --text: #e6f0ff;
-    --muted: #9db0c6;
-    --border: rgba(148, 163, 184, 0.18);
-    --shadow-soft: rgba(0, 0, 0, 0.28);
+/* ==========================================================
+   ✨ ANIMAÇÕES KEYFRAMES (LIGHT THEME)
+   ========================================================== */
+@keyframes auroraBgLight {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
+@keyframes glowRotateLight {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
+@keyframes buttonPulseGlowLight {
+    0%, 100% {
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+    50% {
+        box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+    }
+}
+
+/* ==========================================================
+   🏛️ FUNDO E TIPOGRAFIA INSTITUCIONAL
+   ========================================================== */
+.stApp {
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 50%, #f1f5f9 100%) !important;
+    background-size: 200% 200% !important;
+    animation: auroraBgLight 20s ease infinite !important;
+    color: #0f172a !important;
+}
+
+/* Títulos em Azul Marinho Corporativo */
+h1, h2, h3, .stSubheader {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+    animation: fadeInUp 0.4s ease-out !important;
+}
+
+/* ==========================================================
+   🔮 HEADER SUPERIOR COM GLASSMORPHISM CLARO
+   ========================================================== */
 header[data-testid="stHeader"] {
-    background: rgba(30, 15, 60, 0.45) !important; /* Roxo translúcido */
-    backdrop-filter: blur(14px) !important;       /* Efeito vidro fosco */
-    -webkit-backdrop-filter: blur(14px) !important;
-    border-bottom: 1px solid rgba(157, 78, 221, 0.25) !important; /* Borda sutil com glow roxo */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
     z-index: 99999 !important;
-    transition: all 0.3s ease-in-out !important;
 }
 
-/* Garante que os ícones do menu lateral do Streamlit fiquem legíveis */
 header[data-testid="stHeader"] button, 
 header[data-testid="stHeader"] svg {
-    color: #00f5ff !important; /* Ciano Neon nos botões do header */
+    color: #1e293b !important;
 }
 
-/* Espaçamento superior da página para o conteúdo não começar escondido */
 .block-container {
     padding-top: 5rem !important;
 }
-/* Fundo escuro geral com uma leve textura gradiente para destacar o efeito de vidro */
-.stApp {
-    background: radial-gradient(circle at top right, rgba(31, 41, 55, 0.9) 0%, rgba(8, 13, 24, 1) 52%, #050a12 100%) !important;
-    color: var(--text) !important;
-}
 
-/* Estilização dos Títulos principais em Neon */
-h1, h2, h3, .stSubheader {
-    color: var(--cyan) !important;
-    text-shadow: 0 0 12px rgba(103, 232, 249, 0.5), 0 0 26px rgba(103, 232, 249, 0.25) !important;
-    font-family: 'Segoe UI', 'Roboto', sans-serif !important;
-    letter-spacing: 0.04em !important;
-}
+/* ==========================================================
+   🔮 VIDRO FOSCO INSTITUCIONAL (GLASSMORPHISM)
+   ========================================================== */
 
-/* Abas (Tabs) estilizadas em Vidro */
+/* Abas estilo Pills */
 .stTabs [data-baseweb="tab-list"] {
-    background: rgba(15, 23, 42, 0.6) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     border-radius: 12px !important;
     padding: 6px !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: var(--muted) !important;
-    font-weight: 700 !important;
-    transition: all 0.25s ease-in-out !important;
+    color: #64748b !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
 }
 
 .stTabs [aria-selected="true"] {
-    color: var(--green) !important;
-    border-bottom: 2px solid var(--green) !important;
-    text-shadow: 0 0 8px rgba(94, 242, 167, 0.8) !important;
+    color: #1e40af !important;
+    border-bottom: 2px solid #2563eb !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px !important;
 }
 
-/* Caixa de Upload de arquivos em Vidro */
+/* Caixa de Upload */
 div[data-testid="stFileUploader"] {
-    background: rgba(15, 23, 42, 0.7) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid var(--border) !important;
+    background: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1.5px dashed #cbd5e1 !important;
     border-radius: 16px !important;
     padding: 20px !important;
-    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03) !important;
+    transition: all 0.3s ease !important;
 }
 
-div[data-testid="stFileUploaderDropzone"] {
-    background: linear-gradient(180deg, rgba(9, 12, 19, 0.96), rgba(17, 24, 39, 0.9)) !important;
-    border: 2px solid transparent !important;
-    border-radius: 14px !important;
-    background-image:
-        linear-gradient(rgba(9, 12, 19, 0.96), rgba(9, 12, 19, 0.96)),
-        linear-gradient(90deg, var(--cyan), var(--green), var(--violet), var(--pink), var(--cyan)) !important;
-    background-origin: border-box !important;
-    background-clip: padding-box, border-box !important;
-    background-size: 300% 300% !important;
-    animation: neonGradientShift 5s ease infinite !important;
-    box-shadow: 0 0 18px rgba(103, 232, 249, 0.18), 0 0 28px rgba(94, 242, 167, 0.12) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-    min-height: 88px !important;
+div[data-testid="stFileUploader"]:hover {
+    border-color: #2563eb !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1) !important;
 }
 
-div[data-testid="stFileUploaderDropzone"]:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 0 22px rgba(103, 232, 249, 0.32), 0 0 40px rgba(176, 124, 255, 0.18) !important;
-}
-
-div[data-testid="stFileUploaderDropzone"] > div,
-div[data-testid="stFileUploaderDropzone"] label,
-div[data-testid="stFileUploaderDropzone"] span {
-    color: var(--text) !important;
-    font-weight: 700 !important;
-}
-
-/* Tabelas e Containers de Histórico em Vidro */
-div[data-testid="stDataFrame"], .stAlert {
-    background: rgba(15, 23, 42, 0.75) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid var(--border) !important;
+/* Cards das Métricas */
+div[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
     border-radius: 12px !important;
-    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
+    padding: 16px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+    transition: all 0.3s ease !important;
 }
 
-@keyframes neonGradientShift {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    border-color: #cbd5e1 !important;
 }
 
-@keyframes neonPulse {
-    0%, 100% {
-        box-shadow: 0 0 12px rgba(103, 232, 249, 0.38), 0 0 28px rgba(94, 242, 167, 0.18);
-    }
-    50% {
-        box-shadow: 0 0 20px rgba(103, 232, 249, 0.7), 0 0 36px rgba(176, 124, 255, 0.35);
-    }
+div[data-testid="stMetricValue"] {
+    color: #1e40af !important;
+    font-weight: 800 !important;
+    font-size: 1.8rem !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #475569 !important;
+    font-weight: 600 !important;
+}
+
+/* Tabelas e Containers de Registro */
+div[data-testid="stDataFrame"], .stAlert {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
 }
 
 /* ==========================================================
-   ✨ GLOW BUTTON - PADRONIZADO PARA TODOS OS BOTÕES DO APP
+   ✨ GLOW BUTTON INSTITUCIONAL (AZUL / SAFIRA)
    ========================================================== */
-
-/* Seleciona: Botões normais, botões do File Uploader e botões de formulário */
-/* ==========================================================
-   ✨ GLOW BUTTON - PADRONIZADO PARA TODOS OS BOTÕES DO APP
-   ========================================================== */
-
-/* Seleciona: Botões normais, botões do File Uploader e botões de formulário */
 div.stButton > button,
 div[data-testid="stFileUploader"] button,
 button[kind="secondary"],
 button[kind="primary"],
 section[data-testid="stFileUploadDropzone"] button {
     position: relative !important;
-    background: linear-gradient(90deg, #0d0e15, #161925, #0d0e15) !important;
+    background: #0f172a !important;
     color: #ffffff !important;
-    font-weight: 800 !important;
-    font-size: 0.95rem !important;
-    letter-spacing: 1.5px !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 1px !important;
     text-transform: uppercase !important;
-    border-radius: 12px !important;
-    padding: 10px 24px !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
     border: 2px solid transparent !important;
     background-image: 
-        linear-gradient(#0d0e15, #0d0e15), 
-        linear-gradient(90deg, #ff5733, #33ff57, #00f5ff, #9d4edd, #ff5733) !important;
+        linear-gradient(#0f172a, #0f172a), 
+        linear-gradient(90deg, #2563eb, #38bdf8, #6366f1, #2563eb) !important;
     background-origin: border-box !important;
     background-clip: padding-box, border-box !important;
     background-size: 300% 300% !important;
-    animation: glowRotate 4s ease infinite, buttonPulseGlow 3s infinite ease-in-out !important;
+    animation: glowRotateLight 4s ease infinite, buttonPulseGlowLight 3s infinite ease-in-out !important;
     cursor: pointer !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    transition: all 0.25s ease !important;
 }
 
-/* Efeito Hover unificado */
 div.stButton > button:hover,
-div[data-testid="stFileUploader"] button:hover,
-button[kind="secondary"]:hover,
-button[kind="primary"]:hover,
-section[data-testid="stFileUploadDropzone"] button:hover {
-    transform: translateY(-2px) scale(1.01) !important;
+div[data-testid="stFileUploader"] button:hover {
+    transform: translateY(-2px) !important;
     background-image: 
-        linear-gradient(rgba(13, 14, 21, 0.7), rgba(13, 14, 21, 0.7)), 
-        linear-gradient(90deg, #00f5ff, #39ff14, #ff0055, #00f5ff) !important;
-    box-shadow: 0 0 25px rgba(0, 245, 255, 0.8), 0 0 50px rgba(57, 255, 20, 0.4) !important;
-    color: #00f5ff !important;
-    text-shadow: 0 0 8px rgba(0, 245, 255, 0.8) !important;
-}
-
-/* Efeito Click (Active) unificado */
-div.stButton > button:active,
-div[data-testid="stFileUploader"] button:active,
-button[kind="secondary"]:active,
-button[kind="primary"]:active,
-section[data-testid="stFileUploadDropzone"] button:active {
-    transform: translateY(1px) scale(0.99) !important;
-}
-/* Estilização dos Containers das Métricas (Cards) em Vidro */
-div[data-testid="stMetric"] {
-    background: rgba(15, 23, 42, 0.7) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    padding: 15px !important;
-    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.15) !important;
-}
-
-div[data-testid="stMetricValue"] {
-    color: var(--cyan) !important;
-    text-shadow: 0 0 6px rgba(103, 232, 249, 0.5) !important;
-    font-size: 1.8rem !important;
-}
-
-div[data-testid="stMetricLabel"] {
-    color: var(--muted) !important;
-}
-
-/* Divisores translúcidos */
-hr {
-    border-color: rgba(148, 163, 184, 0.18) !important;
+        linear-gradient(#1e293b, #1e293b), 
+        linear-gradient(90deg, #1d4ed8, #0ea5e9, #4f46e5, #1d4ed8) !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35) !important;
 }
 
 /* ==========================================================
-   🔍 LUPA FRONTAL DA ANVISA - COMPONENTE DINÂMICO
+   🔍 LUPA FRONTAL & BARRAS DE LIMITE (ANVISA)
    ========================================================== */
 .lupa-box {
-    background: rgba(13, 14, 21, 0.85);
-    border: 2px solid #334155;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #cbd5e1;
     border-radius: 12px;
     padding: 18px;
     margin: 15px 0;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
 .lupa-title {
     font-size: 0.85rem;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     font-weight: 800;
-    color: #94a3b8;
+    color: #475569;
     text-transform: uppercase;
     margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 .lupa-grid {
@@ -270,34 +229,29 @@ hr {
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    border: 1px solid #334155;
-    background: rgba(255, 255, 255, 0.02);
-    color: #475569;
-    transition: all 0.4s ease;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #94a3b8;
+    transition: all 0.3s ease;
 }
 
-/* Estado Ativo: Alerta Vermelho Neon */
 .lupa-item.ativo {
-    background: rgba(255, 0, 85, 0.15);
-    border-color: #ff0055;
-    color: #ff0055;
-    box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
     transform: translateY(-2px);
 }
 
-/* Estado Seguro: Verde Neon */
 .lupa-item.seguro {
-    background: rgba(57, 255, 20, 0.08);
-    border-color: rgba(57, 255, 20, 0.3);
-    color: #39ff14;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
 }
 
-/* ==========================================================
-   📊 BARRAS DE LIMITE NUTRICIONAL
-   ========================================================== */
 .gauge-card {
-    background: rgba(22, 25, 37, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 12px;
     margin-bottom: 10px;
@@ -307,11 +261,12 @@ hr {
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
+    color: #334155;
     margin-bottom: 6px;
 }
 
 .gauge-bar-bg {
-    background: #1e293b;
+    background: #e2e8f0;
     border-radius: 6px;
     height: 10px;
     width: 100%;
@@ -321,5 +276,9 @@ hr {
 .gauge-bar-fill {
     height: 100%;
     border-radius: 6px;
-    transition: width 1s ease-in-out;
+    transition: width 0.8s ease;
+}
+
+hr {
+    border-color: #e2e8f0 !important;
 }
