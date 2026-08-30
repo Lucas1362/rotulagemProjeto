@@ -34,34 +34,34 @@
 }
 
 /* ==========================================================
-   FUNDO E TIPOGRAFIA DO APP
+   FUNDO E TIPOGRAFIA DO APP (TEMA CLARO)
    ========================================================== */
 .stApp {
-    background: linear-gradient(135deg, #0b1220 0%, #111827 45%, #0f172a 100%) !important;
+    background: linear-gradient(135deg, #f8fbff 0%, #edf4ff 35%, #f1f5f9 100%) !important;
     background-size: 200% 200% !important;
     animation: auroraBgLight 20s ease infinite !important;
-    color: #e2e8f0 !important;
+    color: #0f172a !important;
 }
 
 h1, h2, h3, .stSubheader {
-    color: #f8fafc !important;
+    color: #0f172a !important;
     font-weight: 800 !important;
     letter-spacing: -0.5px !important;
     animation: fadeInUp 0.4s ease-out !important;
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(15, 23, 42, 0.65) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
     border-bottom: 1px solid rgba(96, 165, 250, 0.2) !important;
-    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.3) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
     z-index: 99999 !important;
 }
 
 header[data-testid="stHeader"] button,
 header[data-testid="stHeader"] svg {
-    color: #e2e8f0 !important;
+    color: #0f172a !important;
 }
 
 .block-container {
@@ -72,47 +72,47 @@ header[data-testid="stHeader"] svg {
    PAINEIS, ABA E CONTAINERS
    ========================================================== */
 .stTabs [data-baseweb="tab-list"] {
-    background: rgba(15, 23, 42, 0.72) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     border-radius: 12px !important;
     padding: 6px !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
-    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.2) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #cbd5e1 !important;
+    color: #475569 !important;
     font-weight: 600 !important;
     transition: all 0.2s ease !important;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #7dd3fc !important;
-    border-bottom: 2px solid #38bdf8 !important;
-    background: rgba(15, 23, 42, 0.95) !important;
+    color: #0f4cbd !important;
+    border-bottom: 2px solid #2563eb !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     border-radius: 8px !important;
 }
 
 div[data-testid="stFileUploader"] {
-    background: rgba(15, 23, 42, 0.82) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
     border-radius: 16px !important;
     padding: 20px !important;
-    box-shadow: 0 4px 20px rgba(2, 6, 23, 0.2) !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
     transition: all 0.3s ease !important;
 }
 
 div[data-testid="stFileUploader"]:hover {
-    border-color: rgba(56, 189, 248, 0.6) !important;
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12) !important;
+    border-color: rgba(37, 99, 235, 0.5) !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08) !important;
 }
 
 div[data-testid="stFileUploaderDropzone"] {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 0.9)) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.96)) !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
     border-radius: 14px !important;
     box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08) !important;
     min-height: 88px !important;
@@ -121,49 +121,49 @@ div[data-testid="stFileUploaderDropzone"] {
 div[data-testid="stFileUploaderDropzone"] > div,
 div[data-testid="stFileUploaderDropzone"] label,
 div[data-testid="stFileUploaderDropzone"] span {
-    color: #e2e8f0 !important;
+    color: #0f172a !important;
     font-weight: 600 !important;
 }
 
 div[data-testid="stMetric"] {
-    background: rgba(15, 23, 42, 0.78) !important;
+    background: rgba(255, 255, 255, 0.82) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
     border-radius: 12px !important;
     padding: 16px !important;
-    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.18) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
     transition: all 0.3s ease !important;
 }
 
 div[data-testid="stMetric"]:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.22) !important;
-    border-color: rgba(56, 189, 248, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #7dd3fc !important;
+    color: #1d4ed8 !important;
     font-weight: 800 !important;
     font-size: 1.8rem !important;
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #cbd5e1 !important;
+    color: #334155 !important;
     font-weight: 600 !important;
 }
 
 div[data-testid="stDataFrame"], .stAlert {
-    background: rgba(15, 23, 42, 0.8) !important;
+    background: rgba(255, 255, 255, 0.82) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
     border-radius: 12px !important;
-    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.14) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
 }
 
 /* ==========================================================
-   BOTÕES COM PADRÃO VISUAL HARMÔNICO
+   BOTÕES COM PADRÃO VISUAL CLARO, PRESERVANDO ANIMAÇÃO
    ========================================================== */
 div.stButton > button,
 div[data-testid="stFileUploader"] button,
@@ -171,8 +171,8 @@ button[kind="secondary"],
 button[kind="primary"],
 section[data-testid="stFileUploadDropzone"] button {
     position: relative !important;
-    background: #0f172a !important;
-    color: #f8fafc !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
     font-weight: 700 !important;
     font-size: 0.9rem !important;
     letter-spacing: 1px !important;
@@ -181,23 +181,88 @@ section[data-testid="stFileUploadDropzone"] button {
     padding: 12px 24px !important;
     border: 2px solid transparent !important;
     background-image:
-        linear-gradient(#0f172a, #0f172a),
-        linear-gradient(90deg, #0ea5e9, #38bdf8, #60a5fa, #0ea5e9) !important;
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(90deg, #60a5fa, #38bdf8, #2563eb, #60a5fa) !important;
     background-origin: border-box !important;
     background-clip: padding-box, border-box !important;
     background-size: 300% 300% !important;
     animation: glowRotateLight 4s ease infinite, buttonPulseGlowLight 3s infinite ease-in-out !important;
     cursor: pointer !important;
     transition: all 0.25s ease !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12) !important;
 }
 
 div.stButton > button:hover,
 div[data-testid="stFileUploader"] button:hover {
     transform: translateY(-2px) !important;
     background-image:
-        linear-gradient(#111827, #111827),
-        linear-gradient(90deg, #38bdf8, #60a5fa, #0ea5e9, #38bdf8) !important;
-    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28) !important;
+        linear-gradient(#f8fafc, #f8fafc),
+        linear-gradient(90deg, #38bdf8, #60a5fa, #2563eb, #38bdf8) !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18) !important;
+    color: #0f172a !important;
+}
+
+/* ==========================================================
+   LUPA FRONTAL & BARRAS DE LIMITE
+   ========================================================== */
+.lupa-box {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.lupa-title {
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: #334155;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.lupa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.lupa-item {
+    border-radius: 8px;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(248, 250, 252, 0.9);
+    color: #475569;
+    transition: all 0.3s ease;
+}
+
+.lupa-item.ativo {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #b91c1c;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.12);
+    transform: translateY(-2px);
+}
+
+.lupa-item.seguro {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.28);
+    color: #047857;
+}
+
+.gauge-card {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
 }
 
 /* ==========================================================
