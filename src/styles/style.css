@@ -151,7 +151,7 @@ div[data-testid="stFileUploader"] ul,
 div[data-testid="stFileUploaderFile"],
 div[data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {
     background: transparent !important;
-    color: #0f172a !important;
+    color: rgba(241, 245, 249, 0.8) !important;
 }
 
 div[data-testid="stFileUploaderFile"] {
