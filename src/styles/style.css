@@ -145,50 +145,67 @@ div[data-testid="stDataFrame"], .stAlert {
     }
 }
 
-div.stButton > button {
+/* ==========================================================
+   ✨ GLOW BUTTON - PADRONIZADO PARA TODOS OS BOTÕES DO APP
+   ========================================================== */
+
+/* Seleciona: Botões normais, botões do File Uploader e botões de formulário */
+/* ==========================================================
+   ✨ GLOW BUTTON - PADRONIZADO PARA TODOS OS BOTÕES DO APP
+   ========================================================== */
+
+/* Seleciona: Botões normais, botões do File Uploader e botões de formulário */
+div.stButton > button,
+div[data-testid="stFileUploader"] button,
+button[kind="secondary"],
+button[kind="primary"],
+section[data-testid="stFileUploadDropzone"] button {
     position: relative !important;
-    background: linear-gradient(90deg, rgba(9, 12, 19, 1), rgba(17, 24, 39, 0.92), rgba(9, 12, 19, 1)) !important;
-    color: #f8fbff !important;
+    background: linear-gradient(90deg, #0d0e15, #161925, #0d0e15) !important;
+    color: #ffffff !important;
     font-weight: 800 !important;
-    font-size: 0.92rem !important;
-    letter-spacing: 0.12em !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 1.5px !important;
     text-transform: uppercase !important;
-    border-radius: 14px !important;
-    padding: 15px 26px !important;
-    width: 100% !important;
+    border-radius: 12px !important;
+    padding: 10px 24px !important;
     border: 2px solid transparent !important;
     background-image: 
-        linear-gradient(rgba(9, 12, 19, 1), rgba(9, 12, 19, 1)),
-        linear-gradient(90deg, var(--pink), var(--green), var(--cyan), var(--violet), var(--pink)) !important;
+        linear-gradient(#0d0e15, #0d0e15), 
+        linear-gradient(90deg, #ff5733, #33ff57, #00f5ff, #9d4edd, #ff5733) !important;
     background-origin: border-box !important;
     background-clip: padding-box, border-box !important;
     background-size: 300% 300% !important;
-    animation: neonGradientShift 4.5s ease infinite, neonPulse 3.3s infinite ease-in-out !important;
+    animation: glowRotate 4s ease infinite, buttonPulseGlow 3s infinite ease-in-out !important;
     cursor: pointer !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
 }
 
-div.stButton > button:hover {
+/* Efeito Hover unificado */
+div.stButton > button:hover,
+div[data-testid="stFileUploader"] button:hover,
+button[kind="secondary"]:hover,
+button[kind="primary"]:hover,
+section[data-testid="stFileUploadDropzone"] button:hover {
     transform: translateY(-2px) scale(1.01) !important;
     background-image: 
-        linear-gradient(rgba(13, 17, 26, 0.85), rgba(13, 17, 26, 0.85)),
-        linear-gradient(90deg, var(--cyan), var(--green), var(--pink), var(--cyan)) !important;
-    box-shadow: 0 0 18px rgba(103, 232, 249, 0.8), 0 0 38px rgba(94, 242, 167, 0.38) !important;
-    color: var(--cyan) !important;
-    text-shadow: 0 0 10px rgba(103, 232, 249, 0.8) !important;
+        linear-gradient(rgba(13, 14, 21, 0.7), rgba(13, 14, 21, 0.7)), 
+        linear-gradient(90deg, #00f5ff, #39ff14, #ff0055, #00f5ff) !important;
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.8), 0 0 50px rgba(57, 255, 20, 0.4) !important;
+    color: #00f5ff !important;
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.8) !important;
 }
 
-div.stButton > button:active {
+/* Efeito Click (Active) unificado */
+div.stButton > button:active,
+div[data-testid="stFileUploader"] button:active,
+button[kind="secondary"]:active,
+button[kind="primary"]:active,
+section[data-testid="stFileUploadDropzone"] button:active {
     transform: translateY(1px) scale(0.99) !important;
 }
-
-div.stButton > button:focus-visible {
-    outline: 2px solid rgba(103, 232, 249, 0.9) !important;
-    outline-offset: 3px !important;
-}
-
 /* Estilização dos Containers das Métricas (Cards) em Vidro */
 div[data-testid="stMetric"] {
     background: rgba(15, 23, 42, 0.7) !important;
