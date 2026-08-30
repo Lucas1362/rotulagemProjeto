@@ -11,9 +11,6 @@ h1, h2, h3, .stSubheader {
     font-family: 'Courier New', Courier, monospace !important;
 }
 
-/* ==========================================================
-   🔮 EFEITO DE VIDRO (GLASSMORPHISM)
-   ========================================================== */
 
 /* Abas (Tabs) estilizadas em Vidro */
 .stTabs [data-baseweb="tab-list"] {
@@ -60,24 +57,64 @@ div[data-testid="stDataFrame"], .stAlert {
 }
 
 /* Botões customizados em Neon translúcido */
+@keyframes glowRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes buttonPulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(0, 245, 255, 0.35), 0 0 30px rgba(57, 255, 20, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.7), 0 0 45px rgba(157, 78, 221, 0.5);
+    }
+}
+
 div.stButton > button {
-    background: rgba(57, 255, 20, 0.05) !important; /* Leve brilho verde de fundo */
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    color: #39ff14 !important; /* Letras em Verde Neon */
-    border: 1.5px solid rgba(57, 255, 20, 0.4) !important;
-    border-radius: 8px !important;
-    box-shadow: 0 0 10px rgba(57, 255, 20, 0.1) !important;
-    font-weight: bold !important;
-    transition: all 0.3s ease !important;
+    position: relative !important;
+    background: linear-gradient(90deg, #0d0e15, #161925, #0d0e15) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    border-radius: 12px !important;
+    padding: 14px 28px !important;
     width: 100% !important;
+    border: 2px solid transparent !important;
+    background-image: 
+        linear-gradient(#0d0e15, #0d0e15), 
+        linear-gradient(90deg, #ff5733, #33ff57, #00f5ff, #9d4edd, #ff5733) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    background-size: 300% 300% !important;
+    animation: glowRotate 4s ease infinite, buttonPulseGlow 3s infinite ease-in-out !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
 }
 
 div.stButton > button:hover {
-    background: #39ff14 !important;
-    color: #0d0e15 !important; /* Inverte a cor no hover */
-    box-shadow: 0 0 25px rgba(57, 255, 20, 0.8) !important;
-    border-color: #39ff14 !important;
+    transform: translateY(-2px) scale(1.01) !important;
+    background-image: 
+        linear-gradient(rgba(13, 14, 21, 0.7), rgba(13, 14, 21, 0.7)), 
+        linear-gradient(90deg, #00f5ff, #39ff14, #ff0055, #00f5ff) !important;
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.8), 0 0 60px rgba(57, 255, 20, 0.5) !important;
+    color: #00f5ff !important;
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.8) !important;
+}
+
+div.stButton > button:active {
+    transform: translateY(1px) scale(0.99) !important;
 }
 
 /* Estilização dos Containers das Métricas (Cards) em Vidro */
@@ -104,4 +141,96 @@ div[data-testid="stMetricLabel"] {
 /* Divisores translúcidos */
 hr {
     border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ==========================================================
+   🔍 LUPA FRONTAL DA ANVISA - COMPONENTE DINÂMICO
+   ========================================================== */
+.lupa-box {
+    background: rgba(13, 14, 21, 0.85);
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.lupa-title {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lupa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.lupa-item {
+    border-radius: 8px;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid #334155;
+    background: rgba(255, 255, 255, 0.02);
+    color: #475569;
+    transition: all 0.4s ease;
+}
+
+/* Estado Ativo: Alerta Vermelho Neon */
+.lupa-item.ativo {
+    background: rgba(255, 0, 85, 0.15);
+    border-color: #ff0055;
+    color: #ff0055;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Estado Seguro: Verde Neon */
+.lupa-item.seguro {
+    background: rgba(57, 255, 20, 0.08);
+    border-color: rgba(57, 255, 20, 0.3);
+    color: #39ff14;
+}
+
+/* ==========================================================
+   📊 BARRAS DE LIMITE NUTRICIONAL
+   ========================================================== */
+.gauge-card {
+    background: rgba(22, 25, 37, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.gauge-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.gauge-bar-bg {
+    background: #1e293b;
+    border-radius: 6px;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gauge-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease-in-out;
 }
