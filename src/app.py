@@ -16,7 +16,10 @@ if not api_key:
 genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
-st.set_page_config(page_title="NutriAudit AI - Auditoria", page_icon="/src/assets/favicon.ico", layout="centered")
+# Configuração de Ícone segura (verifica se o arquivo existe ou usa emoji como fallback)
+caminho_icone = os.path.join(os.path.dirname(__file__), "assets", "favicon.ico")
+icone = caminho_icone if os.path.exists(caminho_icone) else "🧪"
+st.set_page_config(page_title="NutriAudit AI - Auditoria", page_icon=icone, layout="centered")
 
 def carregar_css():
     caminho_css = os.path.join(os.path.dirname(__file__), "styles", "style.css")
@@ -98,7 +101,6 @@ def renderizar_barra_limite(nutriente, valor_atual, limite, unidade):
     """
     st.markdown(html, unsafe_allow_html=True)
 
-# Interface da Página
 st.subheader("⚡ Coleta e Auditoria de Rótulos")
 
 if "chave_foto" not in st.session_state:

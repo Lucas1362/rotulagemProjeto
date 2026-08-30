@@ -3,11 +3,12 @@ import pandas as pd
 import os
 import sys
 
-# Garante a importação do database.py localizado no diretório pai (src/)
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from database import historico
 
-st.set_page_config(page_title="Histórico e Métricas", page_icon="/src/assets/favicon.ico", layout="centered")
+caminho_icone = os.path.join(os.path.dirname(__file__), "..", "assets", "favicon.ico")
+icone = caminho_icone if os.path.exists(caminho_icone) else "📊"
+st.set_page_config(page_title="Histórico e Métricas", page_icon=icone, layout="centered")
 
 def carregar_css():
     caminho_css = os.path.join(os.path.dirname(__file__), "..", "styles", "style.css")

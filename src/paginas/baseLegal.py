@@ -1,7 +1,9 @@
 import streamlit as st
 import os
 
-st.set_page_config(page_title="Base Legal ANVISA", page_icon="/src/assets/favicon.ico", layout="centered")
+caminho_icone = os.path.join(os.path.dirname(__file__), "..", "assets", "favicon.ico")
+icone = caminho_icone if os.path.exists(caminho_icone) else "📜"
+st.set_page_config(page_title="Base Legal ANVISA", page_icon=icone, layout="centered")
 
 def carregar_css():
     caminho_css = os.path.join(os.path.dirname(__file__), "..", "styles", "style.css")
