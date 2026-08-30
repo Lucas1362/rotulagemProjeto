@@ -19,7 +19,7 @@ if not api_key:
 genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
-st.set_page_config(page_title="Validação de Rótulos", page_icon="🧪", layout="centered")
+st.set_page_config(page_title="Validação de Rótulos", page_icon="◉", layout="centered")
 
 # Carrega a folha de estilos personalizada para manter a identidade visual do app.
 def carregar_css():
@@ -75,7 +75,7 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento)
 # Exibe o indicador visual da 'lupa frontal' da ANVISA, destacando os nutrientes fora do limite.
 def renderizar_lupa_frontal(alertas, isento):
     if isento:
-        st.info("ℹ️ **Produto Isento de Lupa Frontal** conforme legislação da ANVISA.")
+        st.info("**Produto Isento de Lupa Frontal** conforme legislação da ANVISA.")
         return
 
     classe_acucar = "ativo" if "acucar" in alertas else "seguro"
@@ -84,7 +84,7 @@ def renderizar_lupa_frontal(alertas, isento):
 
     html = f"""
     <div class="lupa-box">
-        <div class="lupa-title">🔍 Rótulo Frontal Obrigatório (ANVISA)</div>
+        <div class="lupa-title">Rótulo Frontal Obrigatório (ANVISA)</div>
         <div class="lupa-grid">
             <div class="lupa-item {classe_acucar}">ALTO EM<br>AÇÚCARES</div>
             <div class="lupa-item {classe_gordura}">ALTO EM<br>GORD. SATURADA</div>
@@ -117,7 +117,7 @@ def renderizar_barra_limite(nutriente, valor_atual, limite, unidade):
 aba_auditoria, aba_lei, aba_historico = st.tabs(["Auditoria dos rótulos", "Base legal segundo a ANVISA", "Histórico e Métricas"])
 
 with aba_auditoria:
-    st.subheader("⚡ Coleta e Análise dos Dados")
+    st.subheader("Coleta e Análise dos Dados")
 
     # Mantém o estado do upload para permitir nova análise sem conflito de keys.
     if "chave_foto" not in st.session_state:
@@ -180,7 +180,7 @@ with aba_auditoria:
                     if not produtoPuro and resultado["limites"]:
                         limites = resultado["limites"]
                         refs = resultado["valores_ref"]
-                        st.write("#### 📊 Consumo de Limite Regulatório (base 100g/100mL)")
+                        st.write("#### Consumo de Limite Regulatório (base 100g/100mL)")
                         renderizar_barra_limite("Açúcares Adicionados", refs["acucar"], limites["acucar"], "g")
                         renderizar_barra_limite("Gorduras Saturadas", refs["gordura"], limites["gordura"], "g")
                         renderizar_barra_limite("Sódio", refs["sodio"], limites["sodio"], "mg")
@@ -234,9 +234,9 @@ with aba_historico:
         col3.metric("Reprovados", len(df[df["Status"] == "REPROVADO"]))
         col4.metric("Isentos", len(df[df["Status"] == "ISENTO"]))
         st.divider()
-        st.subheader("📋 Registro")
+        st.subheader("Registro")
         st.dataframe(df, width="stretch", hide_index=True)
-        st.subheader("📈 Visão Geral de Status")
+        st.subheader("Visão Geral de Status")
         st.bar_chart(df["Status"].value_counts())
     else:
         st.info("Nenhuma auditoria registrada no banco de dados ainda.")
