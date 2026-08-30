@@ -64,6 +64,34 @@ div[data-testid="stFileUploader"] {
     box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
 }
 
+div[data-testid="stFileUploaderDropzone"] {
+    background: linear-gradient(180deg, rgba(9, 12, 19, 0.96), rgba(17, 24, 39, 0.9)) !important;
+    border: 2px solid transparent !important;
+    border-radius: 14px !important;
+    background-image:
+        linear-gradient(rgba(9, 12, 19, 0.96), rgba(9, 12, 19, 0.96)),
+        linear-gradient(90deg, var(--cyan), var(--green), var(--violet), var(--pink), var(--cyan)) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    background-size: 300% 300% !important;
+    animation: neonGradientShift 5s ease infinite !important;
+    box-shadow: 0 0 18px rgba(103, 232, 249, 0.18), 0 0 28px rgba(94, 242, 167, 0.12) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+    min-height: 88px !important;
+}
+
+div[data-testid="stFileUploaderDropzone"]:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 22px rgba(103, 232, 249, 0.32), 0 0 40px rgba(176, 124, 255, 0.18) !important;
+}
+
+div[data-testid="stFileUploaderDropzone"] > div,
+div[data-testid="stFileUploaderDropzone"] label,
+div[data-testid="stFileUploaderDropzone"] span {
+    color: var(--text) !important;
+    font-weight: 700 !important;
+}
+
 /* Tabelas e Containers de Histórico em Vidro */
 div[data-testid="stDataFrame"], .stAlert {
     background: rgba(15, 23, 42, 0.75) !important;
