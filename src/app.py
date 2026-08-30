@@ -123,7 +123,7 @@ with aba_auditoria:
         imagem = Image.open(foto)
         st.image(imagem, caption="Tabela Nutricional em Análise", width="stretch")
         
-        if st.button("Extrair dados e Auditar"):
+        if st.button("Extrair dados e Auditar", use_container_width=True):
             with st.spinner("Extraindo dados com IA..."):
                 instrucao = """
                 Você é um assistente de extração de dados de tabelas nutricionais.

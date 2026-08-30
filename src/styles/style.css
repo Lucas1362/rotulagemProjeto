@@ -1,63 +1,80 @@
+:root {
+    --bg-base: #080d18;
+    --bg-panel: rgba(17, 24, 39, 0.82);
+    --bg-panel-strong: rgba(13, 17, 26, 0.96);
+    --cyan: #67e8f9;
+    --cyan-strong: #00f5ff;
+    --green: #5ef2a7;
+    --green-strong: #39ff14;
+    --violet: #b07cff;
+    --pink: #ff5ea8;
+    --red: #ff5d73;
+    --amber: #ffb703;
+    --text: #e6f0ff;
+    --muted: #9db0c6;
+    --border: rgba(148, 163, 184, 0.18);
+    --shadow-soft: rgba(0, 0, 0, 0.28);
+}
+
 /* Fundo escuro geral com uma leve textura gradiente para destacar o efeito de vidro */
 .stApp {
-    background: radial-gradient(circle at top right, #161233 0%, #0d0e15 100%) !important;
-    color: #e2e8f0 !important;
+    background: radial-gradient(circle at top right, rgba(31, 41, 55, 0.9) 0%, rgba(8, 13, 24, 1) 52%, #050a12 100%) !important;
+    color: var(--text) !important;
 }
 
 /* Estilização dos Títulos principais em Neon */
 h1, h2, h3, .stSubheader {
-    color: #00f5ff !important; /* Ciano Neon */
-    text-shadow: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 20px rgba(0, 245, 255, 0.2) !important;
-    font-family: 'Courier New', Courier, monospace !important;
+    color: var(--cyan) !important;
+    text-shadow: 0 0 12px rgba(103, 232, 249, 0.5), 0 0 26px rgba(103, 232, 249, 0.25) !important;
+    font-family: 'Segoe UI', 'Roboto', sans-serif !important;
+    letter-spacing: 0.04em !important;
 }
-
 
 /* Abas (Tabs) estilizadas em Vidro */
 .stTabs [data-baseweb="tab-list"] {
-    background: rgba(22, 25, 37, 0.45) !important; /* Fundo semi-transparente */
-    backdrop-filter: blur(12px) !important;        /* Desfoque do vidro */
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     border-radius: 12px !important;
     padding: 6px !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important; /* Borda fininha brilhante */
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #8a99ad !important;
-    font-weight: bold !important;
-    transition: all 0.3s ease-in-out !important;
+    color: var(--muted) !important;
+    font-weight: 700 !important;
+    transition: all 0.25s ease-in-out !important;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #39ff14 !important; /* Verde Neon */
-    border-bottom: 2px solid #39ff14 !important;
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6) !important;
+    color: var(--green) !important;
+    border-bottom: 2px solid var(--green) !important;
+    text-shadow: 0 0 8px rgba(94, 242, 167, 0.8) !important;
 }
 
 /* Caixa de Upload de arquivos em Vidro */
 div[data-testid="stFileUploader"] {
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: rgba(15, 23, 42, 0.7) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--border) !important;
     border-radius: 16px !important;
     padding: 20px !important;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
 }
 
 /* Tabelas e Containers de Histórico em Vidro */
 div[data-testid="stDataFrame"], .stAlert {
-    background: rgba(22, 25, 37, 0.5) !important;
+    background: rgba(15, 23, 42, 0.75) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border) !important;
     border-radius: 12px !important;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 8px 32px 0 var(--shadow-soft) !important;
 }
 
-/* Botões customizados em Neon translúcido */
-@keyframes glowRotate {
+@keyframes neonGradientShift {
     0% {
         background-position: 0% 50%;
     }
@@ -69,36 +86,36 @@ div[data-testid="stDataFrame"], .stAlert {
     }
 }
 
-@keyframes buttonPulseGlow {
+@keyframes neonPulse {
     0%, 100% {
-        box-shadow: 0 0 15px rgba(0, 245, 255, 0.35), 0 0 30px rgba(57, 255, 20, 0.2);
+        box-shadow: 0 0 12px rgba(103, 232, 249, 0.38), 0 0 28px rgba(94, 242, 167, 0.18);
     }
     50% {
-        box-shadow: 0 0 25px rgba(0, 245, 255, 0.7), 0 0 45px rgba(157, 78, 221, 0.5);
+        box-shadow: 0 0 20px rgba(103, 232, 249, 0.7), 0 0 36px rgba(176, 124, 255, 0.35);
     }
 }
 
 div.stButton > button {
     position: relative !important;
-    background: linear-gradient(90deg, #0d0e15, #161925, #0d0e15) !important;
-    color: #ffffff !important;
+    background: linear-gradient(90deg, rgba(9, 12, 19, 1), rgba(17, 24, 39, 0.92), rgba(9, 12, 19, 1)) !important;
+    color: #f8fbff !important;
     font-weight: 800 !important;
-    font-size: 0.95rem !important;
-    letter-spacing: 1.5px !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
-    border-radius: 12px !important;
-    padding: 14px 28px !important;
+    border-radius: 14px !important;
+    padding: 15px 26px !important;
     width: 100% !important;
     border: 2px solid transparent !important;
     background-image: 
-        linear-gradient(#0d0e15, #0d0e15), 
-        linear-gradient(90deg, #ff5733, #33ff57, #00f5ff, #9d4edd, #ff5733) !important;
+        linear-gradient(rgba(9, 12, 19, 1), rgba(9, 12, 19, 1)),
+        linear-gradient(90deg, var(--pink), var(--green), var(--cyan), var(--violet), var(--pink)) !important;
     background-origin: border-box !important;
     background-clip: padding-box, border-box !important;
     background-size: 300% 300% !important;
-    animation: glowRotate 4s ease infinite, buttonPulseGlow 3s infinite ease-in-out !important;
+    animation: neonGradientShift 4.5s ease infinite, neonPulse 3.3s infinite ease-in-out !important;
     cursor: pointer !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
 }
@@ -106,41 +123,46 @@ div.stButton > button {
 div.stButton > button:hover {
     transform: translateY(-2px) scale(1.01) !important;
     background-image: 
-        linear-gradient(rgba(13, 14, 21, 0.7), rgba(13, 14, 21, 0.7)), 
-        linear-gradient(90deg, #00f5ff, #39ff14, #ff0055, #00f5ff) !important;
-    box-shadow: 0 0 30px rgba(0, 245, 255, 0.8), 0 0 60px rgba(57, 255, 20, 0.5) !important;
-    color: #00f5ff !important;
-    text-shadow: 0 0 8px rgba(0, 245, 255, 0.8) !important;
+        linear-gradient(rgba(13, 17, 26, 0.85), rgba(13, 17, 26, 0.85)),
+        linear-gradient(90deg, var(--cyan), var(--green), var(--pink), var(--cyan)) !important;
+    box-shadow: 0 0 18px rgba(103, 232, 249, 0.8), 0 0 38px rgba(94, 242, 167, 0.38) !important;
+    color: var(--cyan) !important;
+    text-shadow: 0 0 10px rgba(103, 232, 249, 0.8) !important;
 }
 
 div.stButton > button:active {
     transform: translateY(1px) scale(0.99) !important;
 }
 
+div.stButton > button:focus-visible {
+    outline: 2px solid rgba(103, 232, 249, 0.9) !important;
+    outline-offset: 3px !important;
+}
+
 /* Estilização dos Containers das Métricas (Cards) em Vidro */
 div[data-testid="stMetric"] {
-    background: rgba(255, 255, 255, 0.02) !important;
+    background: rgba(15, 23, 42, 0.7) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border) !important;
     border-radius: 12px !important;
     padding: 15px !important;
     box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.15) !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #00f5ff !important; /* Valores das métricas em Ciano Neon */
-    text-shadow: 0 0 5px rgba(0, 245, 255, 0.5) !important;
+    color: var(--cyan) !important;
+    text-shadow: 0 0 6px rgba(103, 232, 249, 0.5) !important;
     font-size: 1.8rem !important;
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #94a3b8 !important;
+    color: var(--muted) !important;
 }
 
 /* Divisores translúcidos */
 hr {
-    border-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
 }
 
 /* ==========================================================
