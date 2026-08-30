@@ -137,7 +137,7 @@ section[data-testid="stFileUploadDropzone"] {
     background: rgba(241, 245, 249, 0.8) !important;
     border: 1.5px dashed rgba(148, 163, 184, 0.6) !important;
     border-radius: 12px !important;
-    color: #0f172a !important;
+    color: rgba(241, 245, 249, 0.8) !important;
 }
 
 div[data-testid="stFileUploaderDropzone"] span,
