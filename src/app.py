@@ -34,6 +34,7 @@ config_geracao = {
 }
 modelo = genai.GenerativeModel("gemini-1.5-flash", generation_config=config_geracao)
 
+
 st.set_page_config(
     page_title="NutriAudit AI - Auditoria",
     layout="centered"
