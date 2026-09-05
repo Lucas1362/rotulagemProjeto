@@ -1,3 +1,5 @@
 .env
 *.db
 __pycache__/
+auditorias.db
+.streamlit/secrets.toml
