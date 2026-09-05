@@ -32,7 +32,7 @@ config_geracao = {
     "temperature": 0.0,
     "response_mime_type": "application/json"
 }
-modelo = genai.GenerativeModel("gemini-1.5-flash", generation_config=config_geracao)
+modelo = genai.GenerativeModel("gemini-2.5-flash", generation_config=config_geracao)
 
 
 st.set_page_config(
