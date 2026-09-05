@@ -26,10 +26,10 @@
 
 @keyframes buttonPulseGlowLight {
     0%, 100% {
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
+        box-shadow: 0 4px 14px rgba(144, 224, 239, 0.18);
     }
     50% {
-        box-shadow: 0 6px 22px rgba(37, 99, 235, 0.32);
+        box-shadow: 0 6px 22px rgba(144, 224, 239, 0.35);
     }
 }
 
@@ -37,15 +37,15 @@
    🏛️ FUNDO E TIPOGRAFIA GERAL
    ========================================================== */
 .stApp {
-    background: linear-gradient(135deg, #f8fbff 0%, #edf4ff 35%, #f1f5f9 100%) !important;
+    background: linear-gradient(135deg, #03045e 0%, #10111a 46%, #90e0ef 100%) !important;
     background-size: 200% 200% !important;
     animation: auroraBgLight 25s ease infinite !important;
-    color: #0f172a !important;
+    color: #f5efe7 !important;
 }
 
 /* Garantia de contraste total em todos os textos da aplicação */
 h1, h2, h3, h4, .stSubheader, p, span, label, div {
-    color: #0f172a;
+    color: #f5efe7;
 }
 
 h1, h2, h3, .stSubheader {
@@ -58,7 +58,7 @@ h1, h2, h3, .stSubheader {
 div[data-testid="stRadio"] label,
 div[data-testid="stCheckbox"] label,
 div[data-testid="stMarkdownContainer"] p {
-    color: #0f172a !important;
+    color: #f5efe7 !important;
     font-weight: 600 !important;
 }
 
@@ -66,17 +66,65 @@ div[data-testid="stMarkdownContainer"] p {
    🔮 HEADER COM GLASSMORPHISM
    ========================================================== */
 header[data-testid="stHeader"] {
-    background: rgba(255, 255, 255, 0.8) !important;
+    background: rgba(16, 17, 26, 0.8) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.25) !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    border-bottom: 1px solid rgba(144, 224, 239, 0.25) !important;
+    box-shadow: 0 4px 16px rgba(3, 4, 94, 0.12) !important;
     z-index: 99999 !important;
+}
+
+/* ==========================================================
+   🧭 SIDEBAR RETRÁTIL AO PASSAR O MOUSE
+   ========================================================== */
+section[data-testid="stSidebar"] {
+    width: 4.2rem !important;
+    min-width: 4.2rem !important;
+    max-width: 4.2rem !important;
+    transition: width 0.28s ease, min-width 0.28s ease, max-width 0.28s ease !important;
+    overflow: hidden !important;
+    background: rgba(16, 17, 26, 0.82) !important;
+    border-right: 1px solid rgba(144, 224, 239, 0.2) !important;
+    box-shadow: 0 0 0 1px rgba(144, 224, 239, 0.08) !important;
+}
+
+section[data-testid="stSidebar"]:hover {
+    width: 18rem !important;
+    min-width: 18rem !important;
+    max-width: 18rem !important;
+}
+
+section[data-testid="stSidebar"] * {
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease !important;
+}
+
+section[data-testid="stSidebar"] .css-1d391kg,
+section[data-testid="stSidebar"] .css-1v0mbdj,
+section[data-testid="stSidebar"] .css-17lntkn,
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"],
+section[data-testid="stSidebar"] [data-testid="stSidebarNavSeparator"],
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    opacity: 0.18 !important;
+}
+
+section[data-testid="stSidebar"]:hover .css-1d391kg,
+section[data-testid="stSidebar"]:hover .css-1v0mbdj,
+section[data-testid="stSidebar"]:hover .css-17lntkn,
+section[data-testid="stSidebar"]:hover [data-testid="stSidebarNavLink"],
+section[data-testid="stSidebar"]:hover [data-testid="stSidebarNavSeparator"],
+section[data-testid="stSidebar"]:hover [data-testid="stSidebarContent"] {
+    opacity: 1 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="baseButton-secondary"],
+section[data-testid="stSidebar"] button {
+    min-width: 0 !important;
+    width: auto !important;
 }
 
 header[data-testid="stHeader"] button,
 header[data-testid="stHeader"] svg {
-    color: #0f172a !important;
+    color: #f5efe7 !important;
 }
 
 .block-container {
@@ -87,25 +135,25 @@ header[data-testid="stHeader"] svg {
    🔮 ABAS (TABS)
    ========================================================== */
 .stTabs [data-baseweb="tab-list"] {
-    background: rgba(255, 255, 255, 0.75) !important;
+    background: rgba(16, 17, 26, 0.72) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     border-radius: 12px !important;
     padding: 6px !important;
-    border: 1px solid rgba(148, 163, 184, 0.25) !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(144, 224, 239, 0.22) !important;
+    box-shadow: 0 4px 16px rgba(3, 4, 94, 0.12) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #475569 !important;
+    color: #e8dccd !important;
     font-weight: 600 !important;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #1e40af !important;
-    border-bottom: 2px solid #2563eb !important;
-    background: rgba(255, 255, 255, 0.95) !important;
+    color: #fffaf4 !important;
+    border-bottom: 2px solid #90e0ef !important;
+    background: rgba(16, 17, 26, 0.9) !important;
     border-radius: 8px !important;
 }
 
@@ -113,19 +161,19 @@ header[data-testid="stHeader"] svg {
    📂 FILE UPLOADER (CORREÇÃO TOTAL DE CORES E CONTRASTE)
    ========================================================== */
 div[data-testid="stFileUploader"] {
-    background: rgba(255, 255, 255, 0.8) !important;
+    background: rgba(16, 17, 26, 0.78) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    border: 1px solid rgba(144, 224, 239, 0.28) !important;
     border-radius: 16px !important;
     padding: 18px !important;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 4px 20px rgba(3, 4, 94, 0.12) !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     animation: smoothFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 div[data-testid="stFileUploader"] label {
-    color: #0f172a !important;
+    color: #f5efe7 !important;
     font-size: 0.95rem !important;
     font-weight: 700 !important;
     margin-bottom: 8px !important;
@@ -134,15 +182,15 @@ div[data-testid="stFileUploader"] label {
 /* Área Interna de Dropzone */
 div[data-testid="stFileUploaderDropzone"],
 section[data-testid="stFileUploadDropzone"] {
-    background: rgba(241, 245, 249, 0.85) !important;
-    border: 1.5px dashed rgba(148, 163, 184, 0.5) !important;
+    background: rgba(48, 51, 63, 0.7) !important;
+    border: 1.5px dashed rgba(215, 165, 122, 0.5) !important;
     border-radius: 12px !important;
 }
 
 div[data-testid="stFileUploaderDropzone"] span,
 div[data-testid="stFileUploaderDropzone"] small,
 div[data-testid="stFileUploaderDropzone"] div {
-    color: #334155 !important;
+    color: #f9e8d8 !important;
     font-weight: 600 !important;
 }
 
@@ -152,24 +200,24 @@ div[data-testid="stFileUploader"] ul {
 }
 
 div[data-testid="stFileUploaderFile"] {
-    background: #ffffff !important;
-    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    background: rgba(17, 19, 29, 0.94) !important;
+    border: 1px solid rgba(215, 165, 122, 0.3) !important;
     border-radius: 10px !important;
     padding: 10px 14px !important;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+    box-shadow: 0 2px 10px rgba(3, 4, 94, 0.12) !important;
 }
 
 div[data-testid="stFileUploaderFile"] span,
 div[data-testid="stFileUploaderFile"] small,
 div[data-testid="stFileUploaderFile"] div {
-    color: #0f172a !important;
+    color: #f5efe7 !important;
     font-weight: 700 !important;
 }
 
 div[data-testid="stFileUploaderFile"] button {
-    background: #f1f5f9 !important;
-    border: 1px solid #cbd5e1 !important;
-    color: #0f172a !important;
+    background: rgba(67, 40, 24, 0.9) !important;
+    border: 1px solid rgba(215, 165, 122, 0.4) !important;
+    color: #f5efe7 !important;
     box-shadow: none !important;
 }
 
@@ -177,41 +225,41 @@ div[data-testid="stFileUploaderFile"] button {
    📊 CARDS DAS MÉTRICAS
    ========================================================== */
 div[data-testid="stMetric"] {
-    background: rgba(255, 255, 255, 0.85) !important;
+    background: rgba(16, 17, 26, 0.82) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border: 1px solid rgba(144, 224, 239, 0.22) !important;
     border-radius: 12px !important;
     padding: 16px !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+    box-shadow: 0 4px 16px rgba(3, 4, 94, 0.1) !important;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
     will-change: transform, box-shadow;
 }
 
 div[data-testid="stMetric"]:hover {
     transform: translateY(-3px) scale(1.005);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
-    border-color: rgba(37, 99, 235, 0.4) !important;
+    box-shadow: 0 8px 24px rgba(3, 4, 94, 0.18) !important;
+    border-color: rgba(215, 165, 122, 0.45) !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #1e40af !important;
+    color: #f4d1a8 !important;
     font-weight: 800 !important;
     font-size: 1.8rem !important;
 }
 
 div[data-testid="stMetricLabel"] {
-    color: #334155 !important;
+    color: #e8dccd !important;
     font-weight: 700 !important;
 }
 
 div[data-testid="stDataFrame"], .stAlert {
-    background: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(16, 17, 26, 0.8) !important;
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border: 1px solid rgba(215, 165, 122, 0.22) !important;
     border-radius: 12px !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+    box-shadow: 0 4px 16px rgba(3, 4, 94, 0.1) !important;
 }
 
 /* ==========================================================
@@ -220,8 +268,8 @@ div[data-testid="stDataFrame"], .stAlert {
 div.stButton > button,
 section[data-testid="stFileUploadDropzone"] button {
     position: relative !important;
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: #f5efe7 !important;
+    color: #10111a !important;
     font-weight: 700 !important;
     font-size: 0.9rem !important;
     letter-spacing: 0.8px !important;
@@ -230,15 +278,15 @@ section[data-testid="stFileUploadDropzone"] button {
     padding: 11px 24px !important;
     border: 2px solid transparent !important;
     background-image:
-        linear-gradient(#ffffff, #ffffff),
-        linear-gradient(90deg, #93c5fd, #3b82f6, #60a5fa, #93c5fd) !important;
+        linear-gradient(#10111a, #10111a),
+        linear-gradient(90deg, #90e0ef, #73cfe9, #4caec8, #90e0ef) !important;
     background-origin: border-box !important;
     background-clip: padding-box, border-box !important;
     background-size: 300% 300% !important;
     animation: glowRotateLight 5s ease infinite, buttonPulseGlowLight 3.5s infinite ease-in-out !important;
     cursor: pointer !important;
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12) !important;
+    box-shadow: 0 4px 14px rgba(144, 224, 239, 0.2) !important;
     will-change: transform, box-shadow;
 }
 
@@ -246,10 +294,10 @@ div.stButton > button:hover,
 section[data-testid="stFileUploadDropzone"] button:hover {
     transform: translateY(-2px) !important;
     background-image:
-        linear-gradient(#f8fafc, #f8fafc),
-        linear-gradient(90deg, #60a5fa, #2563eb, #3b82f6, #60a5fa) !important;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.24) !important;
-    color: #1d4ed8 !important;
+        linear-gradient(#1b1f2d, #1b1f2d),
+        linear-gradient(90deg, #dff9ff, #90e0ef, #73cfe9, #dff9ff) !important;
+    box-shadow: 0 6px 20px rgba(144, 224, 239, 0.28) !important;
+    color: #f5efe7 !important;
 }
 
 div.stButton > button:active {
@@ -260,13 +308,13 @@ div.stButton > button:active {
    🔍 LUPA FRONTAL & BARRAS DE LIMITE (ANVISA)
    ========================================================== */
 .lupa-box {
-    background: rgba(255, 255, 255, 0.88);
-    border: 1.5px solid rgba(148, 163, 184, 0.3);
+    background: rgba(16, 17, 26, 0.82);
+    border: 1.5px solid rgba(144, 224, 239, 0.25);
     border-radius: 12px;
     padding: 18px;
     margin: 15px 0;
     backdrop-filter: blur(12px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 6px 20px rgba(3, 4, 94, 0.12);
     animation: smoothFadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -274,7 +322,7 @@ div.stButton > button:active {
     font-size: 0.85rem;
     letter-spacing: 1.5px;
     font-weight: 800;
-    color: #1e293b;
+    color: #f8e9d6;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
@@ -292,29 +340,29 @@ div.stButton > button:active {
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    background: #f8fafc;
-    color: #64748b;
+    border: 1px solid rgba(144, 224, 239, 0.25);
+    background: rgba(48, 51, 63, 0.8);
+    color: #eadcc7;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .lupa-item.ativo {
-    background: #fee2e2;
-    border-color: #ef4444;
-    color: #b91c1c;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+    background: rgba(119, 35, 39, 0.4);
+    border-color: #f87171;
+    color: #fecaca;
+    box-shadow: 0 0 12px rgba(248, 113, 113, 0.2);
     transform: translateY(-2px);
 }
 
 .lupa-item.seguro {
-    background: #ecfdf5;
-    border-color: #a7f3d0;
-    color: #047857;
+    background: rgba(5, 87, 68, 0.28);
+    border-color: #4ade80;
+    color: #bbf7d0;
 }
 
 .gauge-card {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(16, 17, 26, 0.82);
+    border: 1px solid rgba(144, 224, 239, 0.22);
     border-radius: 10px;
     padding: 12px;
     margin-bottom: 10px;
@@ -325,13 +373,13 @@ div.stButton > button:active {
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
-    color: #0f172a;
+    color: #f5efe7;
     margin-bottom: 6px;
     font-weight: 600;
 }
 
 .gauge-bar-bg {
-    background: #e2e8f0;
+    background: rgba(91, 96, 110, 0.7);
     border-radius: 6px;
     height: 10px;
     width: 100%;
@@ -346,5 +394,5 @@ div.stButton > button:active {
 }
 
 hr {
-    border-color: rgba(148, 163, 184, 0.25) !important;
+    border-color: rgba(144, 224, 239, 0.25) !important;
 }

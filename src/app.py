@@ -4,22 +4,36 @@ import json
 import os
 from PIL import Image
 from pillow_heif import register_heif_opener
+from dotenv import load_dotenv
 from database import salvarR
+
+# Carrega as variáveis de ambiente locais do arquivo .env
+load_dotenv()
 
 register_heif_opener()
 
-api_key = st.secrets.get("API_KEY_GEMINI") or os.getenv("API_KEY_GEMINI")
+# Leitura segura da chave da API sem disparar exceção se secrets.toml não existir
+api_key = None
+try:
+    if "API_KEY_GEMINI" in st.secrets:
+        api_key = st.secrets["API_KEY_GEMINI"]
+except Exception:
+    api_key = os.getenv("API_KEY_GEMINI")
+
 if not api_key:
-    st.error("Chave da API Gemini não configurada.")
+    api_key = os.getenv("API_KEY_GEMINI")
+
+if not api_key:
+    st.error("Chave da API Gemini não configurada. Defina no arquivo .env ou no Streamlit Secrets.")
     st.stop()
 
 genai.configure(api_key=api_key)
 modelo = genai.GenerativeModel("gemini-2.5-flash")
 
-# Configuração de Ícone segura (verifica se o arquivo existe ou usa emoji como fallback)
-caminho_icone = os.path.join(os.path.dirname(__file__), "assets", "favicon.ico")
-icone = caminho_icone if os.path.exists(caminho_icone) else "🧪"
-st.set_page_config(page_title="NutriAudit AI - Auditoria", page_icon=icone, layout="centered")
+st.set_page_config(
+    page_title="NutriAudit AI - Auditoria",
+    layout="centered"
+)
 
 def carregar_css():
     caminho_css = os.path.join(os.path.dirname(__file__), "styles", "style.css")
@@ -65,7 +79,7 @@ def auditar_anvisa(porcao, sodio, gorduraSat, acucaresAdd, tipo_produto, isento)
 
 def renderizar_lupa_frontal(alertas, isento):
     if isento:
-        st.info("**Produto Isento de Lupa Frontal** conforme legislação da ANVISA.")
+        st.info("Produto Isento de Rotulagem Nutricional Frontal conforme legislação da ANVISA.")
         return
 
     classe_acucar = "ativo" if "acucar" in alertas else "seguro"
@@ -74,7 +88,7 @@ def renderizar_lupa_frontal(alertas, isento):
 
     html = f"""
     <div class="lupa-box">
-        <div class="lupa-title">Rótulo Frontal Obrigatório (ANVISA)</div>
+        <div class="lupa-title">Rotulagem Nutricional Frontal Obrigatória (ANVISA)</div>
         <div class="lupa-grid">
             <div class="lupa-item {classe_acucar}">ALTO EM<br>AÇÚCARES</div>
             <div class="lupa-item {classe_gordura}">ALTO EM<br>GORD. SATURADA</div>
@@ -101,27 +115,27 @@ def renderizar_barra_limite(nutriente, valor_atual, limite, unidade):
     """
     st.markdown(html, unsafe_allow_html=True)
 
-st.subheader("⚡ Coleta e Auditoria de Rótulos")
+st.subheader("Auditoria e Validação de Rótulos")
 
 if "chave_foto" not in st.session_state:
     st.session_state.chave_foto = 0
 
-tipoAlimento = st.radio("Qual o tipo do alimento?", ["Sólido", "Líquido"], horizontal=True)
-produtoPuro = st.checkbox("Este produto é um ingrediente puro, in natura ou isento por lei? (Ex: Azeite, Sal, Manteiga)")
+tipoAlimento = st.radio("Classificação do Alimento:", ["Sólido", "Líquido"], horizontal=True)
+produtoPuro = st.checkbox("Ingrediente puro, in natura ou isento por legislação (ex.: azeite, sal, manteiga, açúcar puro)")
 
-foto = st.file_uploader("Faça o upload da tabela nutricional", type=["jpg", "jpeg", "png", "heic", "heif"], key=str(st.session_state.chave_foto))
+foto = st.file_uploader("Upload da tabela nutricional", type=["jpg", "jpeg", "png", "heic", "heif"], key=str(st.session_state.chave_foto))
 
 if foto is not None:
     imagem = Image.open(foto)
-    st.image(imagem, caption="Tabela Nutricional em Análise", width="stretch")
+    st.image(imagem, caption="Imagem em Análise", width="stretch")
     
-    if st.button("Extrair dados e Auditar", use_container_width=True):
-        with st.spinner("Extraindo dados com IA..."):
+    if st.button("Executar Análise Regulatória", use_container_width=True):
+        with st.spinner("Processando dados e aplicando regras normativas..."):
             instrucao = """
             Você é um assistente de extração de dados de tabelas nutricionais.
-            -na categoria do produto, sem dizer a marca do produto, quero apenas a CATEGORIA
+            - Na categoria do produto, sem dizer a marca do produto, informe apenas a CATEGORIA.
             
-            REGRA DE OURO: Se houver coluna de 100g/100ml, extraia dela e defina "porcao_gramas" como 100.
+            REGRA: Se houver coluna de 100g/100ml, extraia os valores dela e defina "porcao_gramas" como 100.
             
             Retorne ESTRITAMENTE um JSON válido:
             {
@@ -138,7 +152,6 @@ if foto is not None:
                 texto_json = resposta.text.replace("```json", "").replace("```", "").strip()
                 dados = json.loads(texto_json)
 
-                st.success("Dados extraídos com sucesso!")
                 resultado = auditar_anvisa(
                     porcao=dados.get("porcao_gramas", 0),
                     sodio=dados.get("sodio_mg", 0),
@@ -149,9 +162,6 @@ if foto is not None:
                 )
                 
                 status_final = resultado["status"]
-                if status_final in ["APROVADO", "ISENTO"]:
-                    st.balloons()
-
                 renderizar_lupa_frontal(resultado["alertas"], produtoPuro)
 
                 if not produtoPuro and resultado["limites"]:
@@ -163,24 +173,24 @@ if foto is not None:
                     renderizar_barra_limite("Sódio", refs["sodio"], limites["sodio"], "mg")
 
                 salvarR(
-                    nome=dados.get('nome_do_alimento', 'Desconhecido'),
+                    nome=dados.get('nome_do_alimento', 'Não identificado'),
                     status=status_final,
                     sodio=dados.get('sodio_mg', 0),
                     gordura=dados.get('gordura_saturada_g', 0)
                 )
 
                 st.divider()
-                st.write(f"**Produto:** {dados.get('nome_do_alimento', 'Não identificado')}")
+                st.write(f"**Identificação do Produto:** {dados.get('nome_do_alimento', 'Não identificado')}")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("Porção", f"{dados.get('porcao_gramas', 0)} g/ml")
+                c1.metric("Porção Analisada", f"{dados.get('porcao_gramas', 0)} g/ml")
                 c1.metric("Sódio", f"{dados.get('sodio_mg', 0)} mg")
-                c2.metric("Gord. Saturada", f"{dados.get('gordura_saturada_g', 0)} g")
-                c2.metric("Açúcares Add.", f"{dados.get('acucares_adicionados_g', 0)} g")
+                c2.metric("Gordura Saturada", f"{dados.get('gordura_saturada_g', 0)} g")
+                c2.metric("Açúcares Adicionados", f"{dados.get('acucares_adicionados_g', 0)} g")
                 c3.metric("Carboidratos", f"{dados.get('carboidratos_g', 0)} g")
 
-                if st.button("Realizar Nova Auditoria", use_container_width=True):
+                if st.button("Nova Auditoria", use_container_width=True):
                     st.session_state.chave_foto += 1
                     st.rerun()
 
             except Exception as e:
-                st.error(f"Erro ao extrair dados: {e}")
+                st.error(f"Falha na extração de dados: {e}")
