@@ -1,7 +1,7 @@
-streamlit
-google-generativeai
-pandas
+google-genai
+pydantic
 sqlalchemy
-Pillow
-python-dotenv
+streamlit
+pillow
 pillow-heif
+python-dotenv
