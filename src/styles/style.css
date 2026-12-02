@@ -1,6 +1,13 @@
-/* ==========================================================
-   TIPOGRAFIA E PALETA BASE
-   ========================================================== */
+:root {
+    --bg-app: #F7F8F6;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF1EC;
+    --text-primary: #16211B;
+    --text-secondary: #526058;
+    --brand-primary: #1B4332;
+    --brand-hover: #2D6A4F;
+    --border-subtle: #DCE2DC;
+}
 html, body, [class*="css"] {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
     font-size: 17px !important;
