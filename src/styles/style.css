@@ -1,3 +1,6 @@
+/* ==========================================================
+   PALETA BOTÂNICO CLÍNICO & VARIÁVEIS SEMÂNTICAS
+   ========================================================== */
 :root {
     --bg-app: #F7F8F6;
     --bg-surface: #FFFFFF;
@@ -7,4 +10,408 @@
     --brand-primary: #1B4332;
     --brand-hover: #2D6A4F;
     --border-subtle: #DCE2DC;
+
+    /* Semânticas ANVISA */
+    --ok-bar: #15803D;
+    --ok-text: #14532D;
+    --ok-bg: #F0FDF4;
+    --ok-border: #BBF7D0;
+
+    --alert-bar: #B91C1C;
+    --alert-text: #881337;
+    --alert-bg: #FEF2F2;
+    --alert-border: #FECACA;
+
+    --warn-bar: #B45309;
+    --warn-text: #78350F;
+    --warn-bg: #FFFBEB;
+    --warn-border: #FDE68A;
+}
+
+/* ==========================================================
+   TIPOGRAFIA E FUNDO BASE
+   ========================================================== */
+html, body, [class*="css"] {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 17px !important;
+    color: var(--text-primary) !important;
+}
+
+.stApp {
+    background-color: var(--bg-app) !important;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(220, 226, 220, 0.45) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(238, 241, 236, 0.65) 0px, transparent 50%) !important;
+}
+
+/* Títulos */
+h1 {
+    font-size: 2.1rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.5rem !important;
+}
+
+h2, h3, .stSubheader {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-primary) !important;
+}
+
+h4 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+}
+
+/* Labels e Textos */
+div[data-testid="stRadio"] > label,
+div[data-testid="stCheckbox"] > label,
+div[data-testid="stFileUploader"] > label {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stRadio"] p,
+div[data-testid="stCheckbox"] p {
+    font-size: 0.95rem !important;
+    color: var(--text-secondary) !important;
+}
+
+/* ==========================================================
+   HEADER, SIDEBAR E LAYOUT
+   ========================================================== */
+header[data-testid="stHeader"] {
+    background: rgba(247, 248, 246, 0.88) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-subtle) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+}
+
+.block-container {
+    max-width: 820px !important;
+    padding-top: 4.5rem !important;
+    padding-bottom: 3.5rem !important;
+}
+
+/* ==========================================================
+   FILE UPLOADER
+   ========================================================== */
+div[data-testid="stFileUploader"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    box-shadow: 0 1px 3px rgba(22, 33, 27, 0.04) !important;
+}
+
+section[data-testid="stFileUploadDropzone"] {
+    background: var(--bg-app) !important;
+    border: 1.5px dashed var(--border-subtle) !important;
+    border-radius: 8px !important;
+    padding: 24px 16px !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+section[data-testid="stFileUploadDropzone"]:hover {
+    background: var(--bg-subtle) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+section[data-testid="stFileUploadDropzone"] button {
+    background: var(--bg-surface) !important;
+    color: var(--brand-primary) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    box-shadow: 0 1px 2px rgba(22, 33, 27, 0.04) !important;
+}
+
+section[data-testid="stFileUploadDropzone"] button:hover {
+    background: var(--brand-primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--brand-primary) !important;
+}
+
+div[data-testid="stFileUploaderFile"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 1px 2px rgba(22, 33, 27, 0.03) !important;
+}
+
+/* ==========================================================
+   BOTÕES (PRIMÁRIO VS SECUNDÁRIO)
+   ========================================================== */
+div.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background: var(--brand-primary) !important;
+    color: #FFFFFF !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    border: 1px solid var(--brand-primary) !important;
+    box-shadow: 0 1px 3px rgba(27, 67, 50, 0.16) !important;
+    transition: background-color 0.15s ease, transform 0.1s ease !important;
+}
+
+div.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background: var(--brand-hover) !important;
+    border-color: var(--brand-hover) !important;
+    transform: translateY(-1px) !important;
+}
+
+div.stButton > button[kind="secondary"] {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    border: 1px solid var(--border-subtle) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    background: var(--bg-subtle) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+div.stButton > button:active {
+    transform: translateY(0) !important;
+}
+
+/* ==========================================================
+   CARDS DE MÉTRICAS
+   ========================================================== */
+div[data-testid="stMetric"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 1px 2px rgba(22, 33, 27, 0.03) !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+    font-size: 1.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+/* ==========================================================
+   PARECER REGULATÓRIO & LUPA ANVISA
+   ========================================================== */
+.lupa-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 1px 3px rgba(22, 33, 27, 0.04);
+}
+
+.lupa-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+}
+
+.lupa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.lupa-item {
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-app);
+    color: var(--text-secondary);
+}
+
+.lupa-item.ativo {
+    background: var(--alert-bg);
+    border-color: var(--alert-border);
+    color: var(--alert-text);
+}
+
+.lupa-item.seguro {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+}
+
+/* Barras de Limite Normativo */
+.gauge-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.gauge-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.gauge-bar-bg {
+    background: var(--bg-subtle);
+    border-radius: 4px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gauge-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+hr {
+    border-color: var(--border-subtle) !important;
+}
+
+/* ==========================================================
+   NAVEGAÇÃO DA SIDEBAR
+   ========================================================== */
+@keyframes barraDeslizaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scaleY(0.2);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+[data-testid="stSidebarNav"] ul li div a {
+    position: relative !important;
+    border-radius: 8px !important;
+    margin: 4px 8px !important;
+    padding: 10px 16px !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    overflow: hidden !important;
+    transition:
+        background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.2s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a:hover {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    transform: translateX(4px) !important;
+    border-color: var(--border-subtle) !important;
+    box-shadow: 0 2px 8px rgba(22, 33, 27, 0.04) !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a[aria-current="page"] {
+    background: var(--bg-surface) !important;
+    color: var(--brand-primary) !important;
+    font-weight: 700 !important;
+    border-color: var(--border-subtle) !important;
+    box-shadow: 0 3px 12px rgba(27, 67, 50, 0.08) !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a[aria-current="page"]::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 15% !important;
+    height: 70% !important;
+    width: 4px !important;
+    background: var(--brand-primary) !important;
+    border-radius: 0 4px 4px 0 !important;
+    box-shadow: 0 0 10px rgba(27, 67, 50, 0.35) !important;
+    animation: barraDeslizaEntrada 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a:active {
+    transform: translateX(2px) scale(0.99) !important;
+}
+
+/* ==========================================================
+   ABAS (TABS)
+   ========================================================== */
+.stTabs [data-baseweb="tab-list"] {
+    position: relative !important;
+    gap: 8px !important;
+    background: var(--bg-subtle) !important;
+    padding: 6px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: auto !important;
+    padding: 8px 20px !important;
+    border-radius: 6px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    border: none !important;
+    background: transparent !important;
+    transition: color 0.2s ease, background-color 0.25s ease !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: var(--brand-primary) !important;
+    height: 3px !important;
+    border-radius: 3px !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--brand-primary) !important;
+    font-weight: 700 !important;
+    background: var(--bg-surface) !important;
+    box-shadow: 0 1px 3px rgba(22, 33, 27, 0.08) !important;
 }
