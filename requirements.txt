@@ -2,6 +2,7 @@ google-genai
 pydantic
 sqlalchemy
 streamlit
+pandas
 pillow
 pillow-heif
 python-dotenv

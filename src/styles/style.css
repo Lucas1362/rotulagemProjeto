@@ -96,7 +96,7 @@ section[data-testid="stSidebar"] {
 }
 
 .block-container {
-    max-width: 820px !important;
+    max-width: 960px !important;
     padding-top: 4.5rem !important;
     padding-bottom: 3.5rem !important;
 }
@@ -414,4 +414,361 @@ hr {
     font-weight: 700 !important;
     background: var(--bg-surface) !important;
     box-shadow: 0 1px 3px rgba(22, 33, 27, 0.08) !important;
+}
+
+/* ==========================================================
+   FICHA DO PRODUTO, BADGES E METAS DE REDUÇÃO
+   ========================================================== */
+.product-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0 18px 0;
+    box-shadow: 0 1px 3px rgba(22, 33, 27, 0.04);
+}
+
+.product-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.product-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.product-card-sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.product-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.product-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.product-meta-item span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.product-meta-item strong {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.product-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--bg-app);
+    border-radius: 8px;
+    border-left: 3px solid var(--brand-primary);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pill.badge-ok {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+}
+
+.status-pill.badge-alert {
+    background: var(--alert-bg);
+    color: var(--alert-text);
+    border: 1px solid var(--alert-border);
+}
+
+.status-pill.badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid var(--warn-border);
+}
+
+.status-pill.badge-neutral {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+
+.meta-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--alert-border);
+    border-left: 4px solid var(--alert-bar);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.meta-card-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.meta-card-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.meta-card-highlight {
+    font-size: 0.9rem;
+    color: var(--alert-text);
+    background: var(--alert-bg);
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.sidebar-kpi-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+}
+
+.sidebar-kpi-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--bg-subtle);
+}
+
+.sidebar-kpi-row:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================
+   CARTÕES DE HISTÓRICO (LEITURA OTIMIZADA PARA CELULAR)
+   ========================================================== */
+.history-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(22, 33, 27, 0.04);
+}
+
+.history-card.card-ok {
+    border-left: 4px solid var(--ok-bar);
+}
+
+.history-card.card-alert {
+    border-left: 4px solid var(--alert-bar);
+}
+
+.history-card.card-warn {
+    border-left: 4px solid var(--warn-bar);
+}
+
+.history-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.history-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.history-card-sub {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.history-card-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--bg-app);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+
+.history-metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.history-metric-cell span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.history-metric-cell strong {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.history-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================
+   ERGONOMIA DE TOQUE E RESPONSIVIDADE MOBILE
+   ========================================================== */
+input, textarea, select {
+    font-size: 16px !important;
+}
+
+div.stButton > button,
+div[data-testid="stFormSubmitButton"] > button,
+div[data-testid="stDownloadButton"] > button {
+    min-height: 46px !important;
+}
+
+@media (max-width: 768px) {
+    html, body, [class*="css"] {
+        font-size: 15px !important;
+    }
+
+    .block-container {
+        padding-top: 3.6rem !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    h1 {
+        font-size: 1.55rem !important;
+        line-height: 1.2 !important;
+    }
+
+    h2, h3, .stSubheader {
+        font-size: 1.22rem !important;
+    }
+
+    h4 {
+        font-size: 1.02rem !important;
+    }
+
+    div[data-testid="stFileUploader"] {
+        padding: 12px !important;
+    }
+
+    section[data-testid="stFileUploadDropzone"] {
+        padding: 16px 12px !important;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 12px 14px !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        font-size: 1.45rem !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        padding: 4px !important;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        flex: 1 1 auto !important;
+        padding: 8px 10px !important;
+        font-size: 0.86rem !important;
+        justify-content: center !important;
+    }
+
+    .product-card {
+        padding: 14px !important;
+    }
+
+    .product-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .product-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gauge-header,
+    .meta-card-row {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .lupa-box {
+        padding: 14px !important;
+    }
+
+    .lupa-item {
+        font-size: 0.78rem !important;
+        padding: 10px 6px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .lupa-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .lupa-item {
+        font-size: 0.86rem !important;
+        padding: 10px 12px !important;
+    }
+
+    .product-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
 }

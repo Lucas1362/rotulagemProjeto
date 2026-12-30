@@ -6,7 +6,8 @@ Sistema automatizado de visão computacional e inteligência artificial para aud
 
 ## Visão Geral
 
-A aplicação extrai dados tabulares de imagens de rótulos de alimentos (incluindo formatos móveis como HEIC/HEIF) e executa a verificação determinística de conformidade dos três nutrientes críticos sujeitos à **Rotulagem Nutricional Frontal (FOPL)**:
+A aplicação extrai dados tabulares de imagens de rótulos de alimentos (incluindo formatos móveis como HEIC/HEIF), identifica automaticamente o produto (nome, marca, categoria, classificação Sólido/Líquido, código de barras e indício de isenção) e executa a verificação determinística de conformidade dos três nutrientes críticos sujeitos à **Rotulagem Nutricional Frontal (FOPL)**:
+
 * **Açúcares Adicionados**
 * **Gorduras Saturadas**
 * **Sódio**
@@ -15,24 +16,46 @@ A aplicação extrai dados tabulares de imagens de rótulos de alimentos (inclui
 
 ## Arquitetura e Engenharia da Solução
 
-* **Extração Determinística:** Integração com **Google Gemini 2.5 Flash** configurado com `temperature = 0.0` e schema JSON estrito (`application/json`), prevenindo alucinações e garantindo tipos numéricos padronizados.
-* **Pipeline de Sanitização:** Camada intermediária que converte e higieniza entradas (strings, unidades como `mg`/`g`, valores nulos ou campos omissos) antes do cálculo matemático.
-* **Motor de Validação Normativa:**
+* **Extração Determinística e Identificação Inteligente (`src/services/extractor.py`):** integração com **Google Gemini 2.5 Flash** configurado com `temperature = 0.0` e schema Pydantic estrito (`application/json`), retornando valores nutricionais, base de referência lida, nível de confiança, observações técnicas e metadados do produto.
+* **Pipeline de Sanitização:** normalização determinística de strings, categorias, códigos EAN e unidades antes da revisão editável pelo auditor.
+* **Motor de Validação Normativa (`src/core/anvisa.py`):**
   * Normalização proporcional dos nutrientes para a base regulatória de **100 g** (sólidos) ou **100 mL** (líquidos).
   * Avaliação frente aos limites de corte do Anexo XV da IN 75/2020.
-  * Identificação de isenções técnicas (ingredientes puros, *in natura* e monoingredientes).
-* **Persistência de Dados:** Camada ORM baseada em **SQLAlchemy** sobre base relacional **SQLite**, armazenando laudos, métricas e carimbo de data/hora para rastreabilidade de auditorias.
-* **Interface Institucional:** Construída em **Streamlit** com estilização customizada focada em legibilidade e acessibilidade.
+  * Cálculo automático de **metas de reformulação** (redução mínima absoluta e percentual para eliminação da lupa).
+  * Enquadramento de isenções técnicas (ingredientes puros, *in natura* e monoingredientes).
+* **Ferramentas Integradas do Auditor (`src/views/`):**
+  * **Auditoria por Imagem (IA)** e **Auditoria Manual / Simulador** no mesmo fluxo.
+  * Detecção de auditorias similares anteriores no histórico.
+  * Exportação imediata de laudos em **Markdown (`.md`)**, **JSON (`.json`)** e histórico filtrado em **CSV (`.csv`)**.
+  * **Painel de Histórico** com KPIs de Aprovados (Sem Lupa), Reprovados (Com Lupa) e Isentos, filtros, gráficos e inspetor individual de laudos.
+* **Persistência de Dados (`src/database/repository.py`):** ORM **SQLAlchemy** sobre **SQLite** com migração automática de colunas para compatibilidade com bases existentes.
 
 ---
 
 ## Tabela de Limites Regulatórios (IN nº 75/2020)
 
 | Nutriente Avaliado | Alimentos Sólidos (base 100 g) | Alimentos Líquidos (base 100 mL) |
-| :--- | :--- | :--- |
+| :--- | :---: | :---: |
 | **Açúcares Adicionados** | $\ge 15\text{ g}$ | $\ge 7{,}5\text{ g}$ |
 | **Gorduras Saturadas** | $\ge 6\text{ g}$ | $\ge 3\text{ g}$ |
 | **Sódio** | $\ge 600\text{ mg}$ | $\ge 300\text{ mg}$ |
+
+---
+
+## Configuração e Execução
+
+1. Crie um arquivo `.env` na raiz do projeto (baseado em `.env.example`) com sua chave da API Gemini:
+   ```env
+   API_KEY_GEMINI=sua_chave_aqui
+   ```
+2. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Execute a aplicação:
+   ```bash
+   streamlit run src/app.py
+   ```
 
 ---
 
@@ -41,17 +64,26 @@ A aplicação extrai dados tabulares de imagens de rótulos de alimentos (inclui
 ```text
 rotulagemProjeto/
 ├── src/
-│   ├── assets/              # Recursos visuais e identidades
-│   ├── pages/
-│   │   ├── 01_Base_Legal.py # Documentação normativa e limites ANVISA
-│   │   └── 02_Historico.py  # Dashboard analítico e laudos históricos
+│   ├── assets/                 # Recursos visuais
+│   ├── core/
+│   │   └── anvisa.py           # Modelos de domínio, motor IN 75/2020 e metas de redução
+│   ├── database/
+│   │   └── repository.py       # Modelagem ORM SQLAlchemy, migração e consultas SQLite
+│   ├── services/
+│   │   └── extractor.py        # Extração Gemini 2.5 Flash + pipeline de sanitização
+│   ├── ui/
+│   │   └── components.py       # Componentes visuais, lupa ANVISA e exportação de laudos
+│   ├── views/
+│   │   ├── auditoria.py        # Fluxo IA + Manual, revisão e parecer regulatório
+│   │   ├── historico.py        # Painel analítico, filtros, gráficos e inspeção de laudos
+│   │   └── base_legal.py       # Guia regulatório RDC 429/2020 e IN 75/2020
+│   ├── pages/                  # Wrappers de compatibilidade para páginas
 │   ├── styles/
-│   │   └── style.css        # Camada de estilos e responsividade
-│   ├── app.py               # Ponto de entrada e motor de inferência
-│   └── database.py          # Modelagem ORM e operações com SQLite
+│   │   └── style.css           # Camada de estilos (Paleta Botânico Clínico)
+│   └── app.py                  # Ponto de entrada e navegação Streamlit
 ├── .streamlit/
-│   └── config.toml          # Configuração de tema e renderização
-├── .env                     # Variáveis de ambiente (API Keys locais)
-├── auditorias.db            # Base relacional SQLite local
-├── requirements.txt         # Dependências do projeto
+│   └── config.toml             # Configuração de tema e sidebar
+├── .env.example                # Modelo de configuração da chave Gemini
+├── requirements.txt            # Dependências do projeto
 └── README.md
+```
