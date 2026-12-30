@@ -86,20 +86,26 @@ def render() -> None:
 
     st.divider()
 
-    # --- FILTROS ---
-    f1, f2, f3, f4 = st.columns([2, 1.3, 1, 1.3])
+    # --- FILTROS SIMPLIFICADOS ---
+    f1, f2 = st.columns([2, 1.2])
     busca = f1.text_input(
         "Buscar produto",
         placeholder="Nome, marca, categoria ou EAN...",
     ).strip().lower()
 
-    opcoes_status = ["Todos", LABELS_STATUS["SEM_LUPA"], LABELS_STATUS["LUPA_OBRIGATORIA"], LABELS_STATUS["ISENTO"]]
-    filtro_status = f2.selectbox("Status", opcoes_status)
+    opcoes_status = [
+        "Todos",
+        LABELS_STATUS["SEM_LUPA"],
+        LABELS_STATUS["LUPA_OBRIGATORIA"],
+        LABELS_STATUS["ISENTO"],
+    ]
+    filtro_status = f2.selectbox("Situação", opcoes_status)
 
-    filtro_tipo = f3.selectbox("Tipo", ["Todos", "Sólido", "Líquido"])
-
-    opcoes_alerta = ["Todos"] + list(LABELS_NUTRIENTES.values())
-    filtro_alerta = f4.selectbox("Lupa Crítica", opcoes_alerta)
+    with st.expander("Mais filtros (tipo e lupa crítica)"):
+        mf1, mf2 = st.columns(2)
+        filtro_tipo = mf1.selectbox("Tipo", ["Todos", "Sólido", "Líquido"])
+        opcoes_alerta = ["Todos"] + list(LABELS_NUTRIENTES.values())
+        filtro_alerta = mf2.selectbox("Lupa Crítica", opcoes_alerta)
 
     df_filtrado = df_total.copy()
     if busca:
@@ -150,13 +156,13 @@ def render() -> None:
             ]
 
             modo_lista = st.radio(
-                "Formato de visualização",
-                ["Cartões (Ideal p/ Celular)", "Tabela Completa"],
+                "Visualização",
+                ["Cartões", "Tabela"],
                 horizontal=True,
                 key="modo_lista_historico",
             )
 
-            if modo_lista == "Cartões (Ideal p/ Celular)":
+            if modo_lista == "Cartões":
                 for reg in df_filtrado.to_dict(orient="records"):
                     renderizar_cartao_historico(reg)
             else:

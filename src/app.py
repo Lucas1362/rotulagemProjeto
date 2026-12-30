@@ -12,11 +12,12 @@ register_heif_opener()
 
 st.set_page_config(
     page_title="NutriAudit AI",
-    layout="centered",
+    layout="wide",
     initial_sidebar_state="auto",
 )
 
-carregar_css()
+if "tema_ui" not in st.session_state:
+    st.session_state.tema_ui = "claro"
 
 paginas = [
     st.Page(auditoria.render, title="Auditoria de Rótulos", url_path="auditoria", default=True),
@@ -26,17 +27,24 @@ paginas = [
 
 with st.sidebar:
     st.markdown("### NutriAudit AI")
-    st.caption("Compliance ANVISA • RDC 429 / IN 75")
+    st.caption("ANVISA • RDC 429 / IN 75")
+
+    modo_escuro = st.toggle(
+        "Modo escuro",
+        value=st.session_state.tema_ui == "escuro",
+        key="toggle_modo_escuro",
+    )
+    st.session_state.tema_ui = "escuro" if modo_escuro else "claro"
 
     chave_ok = bool(obter_api_key(st.secrets))
     if chave_ok:
         st.markdown(
-            '<span class="status-pill badge-ok">API Gemini: Conectada</span>',
+            '<span class="status-pill badge-ok">API Gemini conectada</span>',
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
-            '<span class="status-pill badge-warn">API Gemini: Não configurada</span>',
+            '<span class="status-pill badge-warn">API Gemini pendente</span>',
             unsafe_allow_html=True,
         )
 
@@ -45,13 +53,15 @@ with st.sidebar:
         f"""
         <div class="sidebar-kpi-box">
             <div class="sidebar-kpi-row"><span>Auditados</span><strong>{resumo['total']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Aprovados</span><strong style="color:#14532D;">{resumo['aprovados']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Reprovados</span><strong style="color:#881337;">{resumo['reprovados']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Isentos</span><strong style="color:#78350F;">{resumo['isentos']}</strong></div>
+            <div class="sidebar-kpi-row"><span>Aprovados</span><strong style="color:var(--ok-text);">{resumo['aprovados']}</strong></div>
+            <div class="sidebar-kpi-row"><span>Reprovados</span><strong style="color:var(--alert-text);">{resumo['reprovados']}</strong></div>
+            <div class="sidebar-kpi-row"><span>Isentos</span><strong style="color:var(--warn-text);">{resumo['isentos']}</strong></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+carregar_css(st.session_state.tema_ui)
 
 navegacao = st.navigation(paginas)
 navegacao.run()

@@ -15,11 +15,84 @@ from core.anvisa import (
 )
 
 
-def carregar_css() -> None:
+CSS_MODO_ESCURO = """
+:root {
+    --bg-app: #111214;
+    --bg-surface: #181A1D;
+    --bg-subtle: #202327;
+    --bg-hover: #2A2E33;
+    --text-primary: #F4F4F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --brand-primary: #E4E4E7;
+    --brand-hover: #D4D4D8;
+    --brand-on: #111214;
+    --border-subtle: #272A30;
+    --border-strong: #363A42;
+    --header-bg: rgba(17, 18, 20, 0.9);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+    --ok-bar: #4D9A72;
+    --ok-text: #A7DFC0;
+    --ok-bg: #15251D;
+    --ok-border: #254334;
+
+    --alert-bar: #C96464;
+    --alert-text: #F2B5B5;
+    --alert-bg: #291819;
+    --alert-border: #4A2729;
+
+    --warn-bar: #C49547;
+    --warn-text: #EBD2A0;
+    --warn-bg: #272115;
+    --warn-border: #463922;
+}
+
+div[data-testid="stAlert"] {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-strong) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stDataFrame"] {
+    filter: invert(0.9) hue-rotate(180deg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+svg, button[kind="header"] {
+    color: var(--text-secondary) !important;
+}
+
+div[data-testid="stNumberInput"] button {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+div[data-testid="stMarkdownContainer"] table {
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+div[data-testid="stMarkdownContainer"] th,
+div[data-testid="stMarkdownContainer"] td {
+    border-color: var(--border-subtle) !important;
+}
+"""
+
+
+def carregar_css(tema: str = "claro") -> None:
     caminho_css = os.path.join(os.path.dirname(__file__), "..", "styles", "style.css")
+    blocos: list[str] = []
     if os.path.exists(caminho_css):
         with open(caminho_css, "r", encoding="utf-8") as f:
-            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+            blocos.append(f.read())
+    if tema == "escuro":
+        blocos.append(CSS_MODO_ESCURO)
+    if blocos:
+        st.markdown(f"<style>{''.join(blocos)}</style>", unsafe_allow_html=True)
 
 
 def renderizar_parecer_banner(status: str) -> None:
@@ -38,6 +111,73 @@ def renderizar_parecer_banner(status: str) -> None:
             "Parecer Técnico: **PRODUTO ISENTO**. Enquadrado como ingrediente puro, "
             "in natura ou isento de rotulagem nutricional frontal pela RDC nº 429/2020."
         )
+
+
+def renderizar_resumo_extracao_ia(extracao: dict) -> None:
+    """Exibe no painel esquerdo o resumo estruturado do que a API extraiu da imagem."""
+    nome = html.escape(str(extracao.get("nome_do_alimento") or "Produto Não Identificado"))
+    marca = html.escape(str(extracao.get("marca") or "Marca não identificada"))
+    categoria = html.escape(str(extracao.get("categoria") or "Outros"))
+    tipo = html.escape(str(extracao.get("tipo_alimento") or "Sólido"))
+    ean = str(extracao.get("codigo_barras") or "").strip()
+    base_cod = str(extracao.get("base_referencia") or "porcao")
+    base_label = html.escape(LABELS_BASE_REFERENCIA.get(base_cod, base_cod))
+    unid_porcao = "mL" if tipo == "Líquido" else "g"
+
+    confianca = str(extracao.get("confianca_leitura") or "media").lower()
+    mapa_conf = {
+        "alta": ("Confiança: Alta", "badge-ok"),
+        "media": ("Confiança: Média", "badge-warn"),
+        "baixa": ("Confiança: Baixa", "badge-alert"),
+    }
+    conf_txt, conf_cls = mapa_conf.get(confianca, ("Leitura IA", "badge-neutral"))
+
+    partes_meta = [marca, categoria, tipo]
+    if ean:
+        partes_meta.append(f"EAN {html.escape(ean)}")
+    meta_str = " &bull; ".join(partes_meta)
+
+    rodape_itens = [f"<strong>Base lida:</strong> {base_label}"]
+    carb = float(extracao.get("carboidratos_g") or 0.0)
+    if carb > 0:
+        rodape_itens.append(f"<strong>Carboidratos:</strong> {carb:.1f} g")
+    if extracao.get("isento"):
+        motivo = html.escape(str(extracao.get("motivo_isencao") or "Possível isenção RDC 429"))
+        rodape_itens.append(f"<strong>Isenção sugerida:</strong> {motivo}")
+    obs = str(extracao.get("observacoes") or "").strip()
+    if obs:
+        rodape_itens.append(f"<strong>Nota IA:</strong> {html.escape(obs)}")
+
+    bloco = f"""
+    <div class="ai-extract-card">
+        <div class="ai-extract-top">
+            <span class="ai-extract-label">Informações extraídas pela API</span>
+            <span class="status-pill {conf_cls}">{conf_txt}</span>
+        </div>
+        <div class="ai-extract-title">{nome}</div>
+        <div class="ai-extract-meta">{meta_str}</div>
+        <div class="ai-extract-grid">
+            <div class="ai-extract-cell">
+                <span>Porção</span>
+                <strong>{float(extracao.get('porcao_gramas', 0.0)):.1f} {unid_porcao}</strong>
+            </div>
+            <div class="ai-extract-cell">
+                <span>Açúcares Adic.</span>
+                <strong>{float(extracao.get('acucares_adicionados_g', 0.0)):.1f} g</strong>
+            </div>
+            <div class="ai-extract-cell">
+                <span>Gord. Saturada</span>
+                <strong>{float(extracao.get('gordura_saturada_g', 0.0)):.1f} g</strong>
+            </div>
+            <div class="ai-extract-cell">
+                <span>Sódio</span>
+                <strong>{float(extracao.get('sodio_mg', 0.0)):.0f} mg</strong>
+            </div>
+        </div>
+        <div class="ai-extract-foot">{'<br>'.join(rodape_itens)}</div>
+    </div>
+    """
+    st.markdown(bloco, unsafe_allow_html=True)
 
 
 def renderizar_ficha_produto(dados: dict) -> None:
@@ -114,13 +254,14 @@ def renderizar_lupa_frontal(alertas: list[str], isento: bool) -> None:
 def renderizar_barra_limite(nutriente: str, valor_atual: float, limite: float, unidade: str) -> None:
     porcentagem_real = (valor_atual / limite) * 100.0 if limite > 0 else 0.0
     largura_barra = min(porcentagem_real, 100.0)
-    cor_barra = "#B91C1C" if valor_atual >= limite else "#15803D"
+    cor_barra = "var(--alert-bar)" if valor_atual >= limite else "var(--ok-bar)"
+    cor_texto = "var(--alert-text)" if valor_atual >= limite else "var(--ok-text)"
 
     bloco = f"""
     <div class="gauge-card">
         <div class="gauge-header">
             <span><strong>{html.escape(nutriente)}</strong>: {valor_atual:.1f} / {limite:g} {unidade}</span>
-            <span style="color: {cor_barra}; font-weight: bold;">{porcentagem_real:.0f}% do Limite</span>
+            <span style="color: {cor_texto}; font-weight: bold;">{porcentagem_real:.0f}% do Limite</span>
         </div>
         <div class="gauge-bar-bg">
             <div class="gauge-bar-fill" style="width: {largura_barra}%; background: {cor_barra};"></div>
