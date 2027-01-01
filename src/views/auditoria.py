@@ -13,6 +13,7 @@ from services.extractor import extrair_tabela_nutricional, obter_api_key
 from ui.components import (
     gerar_laudo_json,
     gerar_laudo_markdown,
+    html_loading_leitura,
     renderizar_barras_auditoria,
     renderizar_ficha_produto,
     renderizar_html,
@@ -147,42 +148,59 @@ def render() -> None:
                         if "rascunho_auditoria" in st.session_state
                         else "Extrair informações"
                     )
+                    espaco_loading = st.empty()
                     if st.button(label_extracao, type="primary", use_container_width=True):
-                        with st.spinner("Lendo tabela nutricional e identificando o produto..."):
-                            try:
-                                extraido = extrair_tabela_nutricional(imagem, api_key)
-                                dados_extraidos = {
-                                    "nome_do_alimento": extraido.nome_do_alimento,
-                                    "categoria": extraido.categoria,
-                                    "codigo_barras": extraido.codigo_barras,
-                                    "tipo_alimento": extraido.tipo_alimento_sugerido,
-                                    "isento": extraido.indicio_isencao,
-                                    "motivo_isencao": extraido.motivo_isencao_sugerido,
-                                    "base_referencia": extraido.base_referencia_lida,
-                                    "porcao_gramas": extraido.porcao_gramas,
-                                    "sodio_mg": extraido.sodio_mg,
-                                    "gordura_saturada_g": extraido.gordura_saturada_g,
-                                    "acucares_adicionados_g": extraido.acucares_adicionados_g,
-                                    "carboidratos_g": extraido.carboidratos_g,
-                                    "confianca_leitura": extraido.confianca_leitura,
-                                    "observacoes": extraido.observacoes_leitura,
-                                }
-                                st.session_state.extracao_api_bruta = dict(dados_extraidos)
-                                st.session_state.rascunho_auditoria = dict(dados_extraidos)
-                                st.session_state.rascunho_versao = (
-                                    st.session_state.get("rascunho_versao", 0) + 1
-                                )
-                                st.session_state.pop("parecer_auditoria", None)
-                                st.toast("Informações extraídas! Confira os valores ao lado.")
-                                st.rerun()
-                            except ValidationError:
-                                st.error("Não foi possível ler a tabela. Tente enviar uma foto mais nítida.")
-                            except Exception as e:
-                                msg = str(e)
-                                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
-                                    st.error("Muitas leituras seguidas. Aguarde alguns instantes e tente novamente.")
-                                else:
-                                    st.error("Não foi possível concluir a leitura desta imagem. Tente novamente.")
+                        espaco_loading.markdown(
+                            html_loading_leitura(
+                                "Lendo rótulo nutricional...",
+                                "Identificando produto, porção e teores de açúcares, gorduras e sódio",
+                            ),
+                            unsafe_allow_html=True,
+                        )
+                        try:
+                            extraido = extrair_tabela_nutricional(imagem, api_key)
+                            espaco_loading.markdown(
+                                html_loading_leitura(
+                                    "Organizando resultados...",
+                                    "Preparando dados para sua conferência regulatória",
+                                ),
+                                unsafe_allow_html=True,
+                            )
+                            dados_extraidos = {
+                                "nome_do_alimento": extraido.nome_do_alimento,
+                                "categoria": extraido.categoria,
+                                "codigo_barras": extraido.codigo_barras,
+                                "tipo_alimento": extraido.tipo_alimento_sugerido,
+                                "isento": extraido.indicio_isencao,
+                                "motivo_isencao": extraido.motivo_isencao_sugerido,
+                                "base_referencia": extraido.base_referencia_lida,
+                                "porcao_gramas": extraido.porcao_gramas,
+                                "sodio_mg": extraido.sodio_mg,
+                                "gordura_saturada_g": extraido.gordura_saturada_g,
+                                "acucares_adicionados_g": extraido.acucares_adicionados_g,
+                                "carboidratos_g": extraido.carboidratos_g,
+                                "confianca_leitura": extraido.confianca_leitura,
+                                "observacoes": extraido.observacoes_leitura,
+                            }
+                            st.session_state.extracao_api_bruta = dict(dados_extraidos)
+                            st.session_state.rascunho_auditoria = dict(dados_extraidos)
+                            st.session_state.rascunho_versao = (
+                                st.session_state.get("rascunho_versao", 0) + 1
+                            )
+                            st.session_state.pop("parecer_auditoria", None)
+                            espaco_loading.empty()
+                            st.toast("Informações extraídas! Confira os valores ao lado.")
+                            st.rerun()
+                        except ValidationError:
+                            espaco_loading.empty()
+                            st.error("Não foi possível ler a tabela. Tente enviar uma foto mais nítida.")
+                        except Exception as e:
+                            espaco_loading.empty()
+                            msg = str(e)
+                            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
+                                st.error("Muitas leituras seguidas. Aguarde alguns instantes e tente novamente.")
+                            else:
+                                st.error("Não foi possível concluir a leitura desta imagem. Tente novamente.")
 
                     if st.button("Trocar ou remover foto", use_container_width=True):
                         _resetar_auditoria(limpar_foto=True)

@@ -1,49 +1,96 @@
 /* ==========================================================
-   PALETA NEUTRA SUAVE & ESCALA DE ARREDONDAMENTO
+   DESIGN SYSTEM: NEUTRO ACOLHEDOR + GLASSMORPHISM SUAVE
    ========================================================== */
 :root {
-    --bg-app: #F8F8F9;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #F2F2F4;
-    --bg-hover: #E9E9ED;
-    --text-primary: #1C1C20;
-    --text-secondary: #585862;
-    --text-muted: #7C7C87;
-    --brand-primary: #27272C;
-    --brand-hover: #3B3B42;
-    --brand-on: #FAFAFA;
-    --border-subtle: #E8E8EC;
-    --border-strong: #D7D7DE;
-    --header-bg: rgba(248, 248, 249, 0.88);
-    --shadow-sm: 0 2px 8px rgba(15, 15, 20, 0.04);
-    --shadow-md: 0 6px 20px rgba(15, 15, 20, 0.06);
+    --bg-app: #F3F2EF;
+    --bg-mesh-1: rgba(214, 224, 220, 0.58);
+    --bg-mesh-2: rgba(232, 222, 212, 0.52);
+    --bg-mesh-3: rgba(214, 220, 232, 0.44);
 
-    /* Raios harmônicos (sem cantos pontiagudos) */
-    --radius-xl: 20px;
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-strong: rgba(255, 255, 255, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-highlight: rgba(255, 255, 255, 0.72);
+    --glass-blur: blur(18px) saturate(145%);
+
+    --bg-surface: rgba(255, 255, 255, 0.74);
+    --bg-subtle: rgba(240, 239, 235, 0.72);
+    --bg-hover: rgba(230, 228, 222, 0.82);
+    --bg-input: rgba(255, 255, 255, 0.86);
+
+    --text-primary: #1F2024;
+    --text-secondary: #555760;
+    --text-muted: #787A84;
+    --brand-primary: #2B2D33;
+    --brand-hover: #3F424A;
+    --brand-on: #FAFAFA;
+
+    --border-subtle: rgba(31, 32, 36, 0.09);
+    --border-strong: rgba(31, 32, 36, 0.16);
+    --header-bg: rgba(243, 242, 239, 0.72);
+    --shadow-sm: 0 4px 16px rgba(24, 26, 32, 0.05);
+    --shadow-md: 0 10px 30px rgba(24, 26, 32, 0.08);
+
+    /* Raios harmônicos */
+    --radius-xl: 22px;
     --radius-lg: 16px;
     --radius-md: 12px;
     --radius-sm: 10px;
     --radius-pill: 999px;
 
-    /* Semânticas ANVISA (discretas e suaves) */
-    --ok-bar: #2F7D57;
-    --ok-text: #1F573C;
-    --ok-bg: #F2F8F5;
-    --ok-border: #CFE4D9;
+    /* Semânticas ANVISA equilibradas */
+    --ok-bar: #2E855B;
+    --ok-text: #1B5E3F;
+    --ok-bg: rgba(232, 246, 239, 0.82);
+    --ok-border: rgba(46, 133, 91, 0.25);
 
-    --alert-bar: #A63A3A;
-    --alert-text: #7F2626;
-    --alert-bg: #FDF4F4;
-    --alert-border: #ECCFCF;
+    --alert-bar: #B84242;
+    --alert-text: #852727;
+    --alert-bg: rgba(252, 238, 238, 0.82);
+    --alert-border: rgba(184, 66, 66, 0.25);
 
-    --warn-bar: #9A6B26;
-    --warn-text: #704D18;
-    --warn-bg: #FCF9F2;
-    --warn-border: #EAE0C9;
+    --warn-bar: #A87424;
+    --warn-text: #744F14;
+    --warn-bg: rgba(252, 245, 231, 0.84);
+    --warn-border: rgba(168, 116, 36, 0.25);
 }
 
 /* ==========================================================
-   TIPOGRAFIA E FUNDO BASE
+   ANIMAÇÕES E MICRO-INTERAÇÕES
+   ========================================================== */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scanSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+@keyframes pulseOrb {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+/* ==========================================================
+   TIPOGRAFIA E FUNDO AMBIENTAL
    ========================================================== */
 html, body, [class*="css"] {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
@@ -53,15 +100,19 @@ html, body, [class*="css"] {
 
 .stApp {
     background-color: var(--bg-app) !important;
-    background-image: none !important;
+    background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-mesh-1) 0%, transparent 46%),
+        radial-gradient(circle at 88% 16%, var(--bg-mesh-2) 0%, transparent 44%),
+        radial-gradient(circle at 52% 92%, var(--bg-mesh-3) 0%, transparent 50%) !important;
+    background-attachment: fixed !important;
 }
 
 h1 {
-    font-size: 1.8rem !important;
-    font-weight: 750 !important;
+    font-size: 1.82rem !important;
+    font-weight: 760 !important;
     letter-spacing: -0.025em !important;
     color: var(--text-primary) !important;
-    margin-bottom: 0.3rem !important;
+    margin-bottom: 0.25rem !important;
 }
 
 h2, h3, .stSubheader {
@@ -84,7 +135,6 @@ small, .stCaption, [data-testid="stCaptionContainer"] p {
     color: var(--text-secondary) !important;
 }
 
-/* Rótulos de seção dentro de formulários e cartões */
 .section-kicker {
     font-size: 0.74rem;
     font-weight: 700;
@@ -101,7 +151,145 @@ small, .stCaption, [data-testid="stCaptionContainer"] p {
     border: none;
 }
 
-/* Labels e controles */
+/* ==========================================================
+   HUD FIXO DE AUDITORIAS (CANTO SUPERIOR ESQUERDO)
+   ========================================================== */
+.fixed-hud-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 769px) {
+    .fixed-hud-bar {
+        position: fixed;
+        top: 0.5rem;
+        left: 3.7rem;
+        z-index: 999991;
+        transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .stApp:has(section[data-testid="stSidebar"][aria-expanded="true"]) .fixed-hud-bar {
+        left: 19.6rem;
+    }
+}
+
+.hud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.hud-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.hud-value {
+    font-weight: 750;
+    color: var(--text-primary);
+}
+
+.hud-value.hud-ok {
+    color: var(--ok-text);
+}
+
+.hud-value.hud-alert {
+    color: var(--alert-text);
+}
+
+.hud-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--border-strong);
+    opacity: 0.6;
+}
+
+.hud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.hud-dot.ok { background: var(--ok-bar); }
+.hud-dot.alert { background: var(--alert-bar); }
+.hud-dot.neutral { background: var(--text-muted); }
+
+/* ==========================================================
+   CARD ANIMADO DE LEITURA / LOADING
+   ========================================================== */
+.loading-glass-card {
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin: 12px 0;
+    box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+    animation: fadeSlideUp 0.28s ease both;
+}
+
+.loading-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.loading-pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ok-bar);
+    animation: pulseOrb 1.3s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.loading-sub {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.loading-scan-track {
+    position: relative;
+    height: 6px;
+    width: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    overflow: hidden;
+}
+
+.loading-scan-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 44%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, transparent, var(--text-secondary), transparent);
+    animation: scanSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ==========================================================
+   CONTROLES, INPUTS E ELEMENTOS NATIVOS
+   ========================================================== */
 div[data-testid="stRadio"] > label,
 div[data-testid="stCheckbox"] > label,
 div[data-testid="stFileUploader"] > label,
@@ -121,23 +309,32 @@ div[data-testid="stCheckbox"] p {
     color: var(--text-primary) !important;
 }
 
-/* Inputs, selects e alertas com cantos suaves */
 input, textarea, select,
 div[data-baseweb="input"] > div,
 div[data-baseweb="base-input"],
 div[data-baseweb="select"] > div,
 div[data-baseweb="textarea"] {
-    background-color: var(--bg-surface) !important;
+    background-color: var(--bg-input) !important;
     color: var(--text-primary) !important;
     border-color: var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
     font-size: 16px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"]:focus-within {
+    border-color: var(--border-strong) !important;
+    box-shadow: 0 0 0 3px rgba(43, 45, 51, 0.08) !important;
 }
 
 div[data-baseweb="popover"] > div,
 div[data-baseweb="popover"] ul,
 div[data-baseweb="menu"] {
-    background-color: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
@@ -157,13 +354,16 @@ div[data-testid="stAlert"] {
     border-radius: var(--radius-lg) !important;
     border-width: 1px !important;
     padding: 14px 16px !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    animation: fadeSlideUp 0.3s ease both;
 }
 
-/* Imagens e dataframes arredondados */
 div[data-testid="stImage"] img {
     border-radius: var(--radius-lg) !important;
-    border: 1px solid var(--border-subtle) !important;
+    border: 1px solid var(--glass-border) !important;
     box-shadow: var(--shadow-sm) !important;
+    transition: transform 0.25s ease !important;
 }
 
 div[data-testid="stDataFrame"] {
@@ -177,12 +377,15 @@ div[data-testid="stDataFrame"] {
    ========================================================== */
 header[data-testid="stHeader"] {
     background: var(--header-bg) !important;
-    backdrop-filter: blur(12px) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
     border-bottom: 1px solid var(--border-subtle) !important;
 }
 
 section[data-testid="stSidebar"] {
-    background-color: var(--bg-subtle) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
     border-right: 1px solid var(--border-subtle) !important;
 }
 
@@ -192,25 +395,28 @@ section[data-testid="stSidebar"] * {
 
 .block-container {
     max-width: 1280px !important;
-    padding-top: 4rem !important;
+    padding-top: 4.1rem !important;
     padding-bottom: 3.2rem !important;
 }
 
 /* ==========================================================
-   PAINEL VERTICAL ESQUERDO (FIXO E AMPLO NO DESKTOP)
+   PAINEL VERTICAL ESQUERDO (VIDRO FOSCO + FIXO NO DESKTOP)
    ========================================================== */
 div[data-testid="stColumn"]:has(.sticky-preview-marker) {
-    background: var(--bg-surface) !important;
-    border: 1px solid var(--border-subtle) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
     border-radius: var(--radius-xl) !important;
     padding: 20px 18px !important;
-    box-shadow: var(--shadow-sm) !important;
+    box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight) !important;
+    transition: box-shadow 0.25s ease !important;
 }
 
 @media (min-width: 769px) {
     div[data-testid="stColumn"]:has(.sticky-preview-marker) {
         position: sticky !important;
-        top: 4.2rem !important;
+        top: 4.3rem !important;
         align-self: flex-start !important;
         min-height: calc(100vh - 7.5rem) !important;
         max-height: calc(100vh - 5rem) !important;
@@ -235,7 +441,7 @@ div[data-testid="stColumn"]:has(.sticky-preview-marker) {
 }
 
 .preview-placeholder {
-    background: var(--bg-app);
+    background: var(--bg-subtle);
     border: 1.5px dashed var(--border-strong);
     border-radius: var(--radius-lg);
     padding: 44px 22px;
@@ -247,13 +453,16 @@ div[data-testid="stColumn"]:has(.sticky-preview-marker) {
 }
 
 .ai-extract-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
-    padding: 16px 18px;
+    padding: 18px 20px;
     margin-top: 0;
     margin-bottom: 16px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+    animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ai-extract-top {
@@ -273,17 +482,17 @@ div[data-testid="stColumn"]:has(.sticky-preview-marker) {
 }
 
 .ai-extract-title {
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--text-primary);
     line-height: 1.3;
 }
 
 .ai-extract-meta {
-    font-size: 0.82rem;
+    font-size: 0.83rem;
     color: var(--text-secondary);
     margin-top: 3px;
-    margin-bottom: 11px;
+    margin-bottom: 12px;
 }
 
 .ai-extract-grid {
@@ -305,6 +514,7 @@ div[data-testid="stColumn"]:has(.sticky-preview-marker) {
     padding: 10px 14px;
     margin-top: 10px;
     margin-bottom: 12px;
+    animation: fadeSlideUp 0.3s ease both;
 }
 
 .ai-extract-cell {
@@ -337,28 +547,28 @@ div[data-testid="stColumn"]:has(.sticky-preview-marker) {
    ========================================================== */
 div[data-testid="stFileUploader"],
 div[data-testid="stCameraInput"] {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     border: 1px solid var(--border-subtle) !important;
-    border-radius: var(--radius-xl) !important;
-    padding: 16px !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 14px !important;
     box-shadow: var(--shadow-sm) !important;
 }
 
 section[data-testid="stFileUploadDropzone"] {
-    background: var(--bg-app) !important;
+    background: var(--bg-subtle) !important;
     border: 1.5px dashed var(--border-strong) !important;
-    border-radius: var(--radius-lg) !important;
-    padding: 20px 14px !important;
+    border-radius: var(--radius-md) !important;
+    padding: 18px 14px !important;
     transition: border-color 0.2s ease, background-color 0.2s ease !important;
 }
 
 section[data-testid="stFileUploadDropzone"]:hover {
-    background: var(--bg-subtle) !important;
+    background: var(--bg-hover) !important;
     border-color: var(--brand-primary) !important;
 }
 
 section[data-testid="stFileUploadDropzone"] button {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     color: var(--text-primary) !important;
     font-size: 0.88rem !important;
     font-weight: 600 !important;
@@ -374,13 +584,13 @@ section[data-testid="stFileUploadDropzone"] button:hover {
 }
 
 div[data-testid="stFileUploaderFile"] {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
 }
 
 /* ==========================================================
-   BOTÕES (SUAVES E ARREDONDADOS)
+   BOTÕES (SUAVES COM TRANSIÇÃO FLUIDA)
    ========================================================== */
 div.stButton > button,
 div[data-testid="stFormSubmitButton"] > button,
@@ -389,7 +599,7 @@ div[data-testid="stDownloadButton"] > button {
     border-radius: var(--radius-md) !important;
     font-size: 0.94rem !important;
     font-weight: 600 !important;
-    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
 }
 
 div.stButton > button[kind="primary"],
@@ -410,13 +620,15 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     background: var(--brand-hover) !important;
     border-color: var(--brand-hover) !important;
     transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
 div.stButton > button[kind="secondary"],
 div[data-testid="stDownloadButton"] > button {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--border-strong) !important;
+    backdrop-filter: var(--glass-blur) !important;
 }
 
 div.stButton > button[kind="secondary"] *,
@@ -424,31 +636,43 @@ div[data-testid="stDownloadButton"] > button * {
     color: var(--text-primary) !important;
 }
 
+div.stButton > button[kind="secondary"]:hover,
+div[data-testid="stDownloadButton"] > button:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--text-secondary) !important;
+    transform: translateY(-1px) !important;
+}
+
 div.stButton > button:disabled,
 div.stButton > button:disabled * {
     opacity: 0.55 !important;
+    transform: none !important;
 }
 
-div.stButton > button[kind="secondary"]:hover,
-div[data-testid="stDownloadButton"] > button:hover {
-    background: var(--bg-subtle) !important;
-    border-color: var(--text-secondary) !important;
-}
-
-/* Formulários e Expanders */
+/* Formulários e Expanders com Vidro */
 div[data-testid="stForm"] {
-    background: var(--bg-surface) !important;
-    border: 1px solid var(--border-subtle) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
     border-radius: var(--radius-xl) !important;
     padding: 20px !important;
-    box-shadow: var(--shadow-sm) !important;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight) !important;
+    animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 div[data-testid="stExpander"] {
-    background: var(--bg-app) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-lg) !important;
     overflow: hidden !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div[data-testid="stExpander"]:hover {
+    border-color: var(--border-strong) !important;
 }
 
 div[data-testid="stExpander"] summary {
@@ -460,11 +684,19 @@ div[data-testid="stExpander"] summary {
    CARDS DE MÉTRICAS E INFORMAÇÕES
    ========================================================== */
 div[data-testid="stMetric"] {
-    background: var(--bg-surface) !important;
-    border: 1px solid var(--border-subtle) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
     border-radius: var(--radius-lg) !important;
     padding: 16px 18px !important;
-    box-shadow: var(--shadow-sm) !important;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
 div[data-testid="stMetricValue"] {
@@ -483,13 +715,16 @@ div[data-testid="stMetricLabel"] {
 }
 
 .info-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
     padding: 18px 20px;
     margin-bottom: 12px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
     height: 100%;
+    animation: fadeSlideUp 0.35s ease both;
 }
 
 .info-card h4 {
@@ -514,12 +749,15 @@ div[data-testid="stMetricLabel"] {
    PARECER REGULATÓRIO & LUPA ANVISA
    ========================================================== */
 .lupa-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
     padding: 18px 20px;
     margin: 16px 0;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+    animation: fadeSlideUp 0.35s ease both;
 }
 
 .lupa-title {
@@ -548,6 +786,7 @@ div[data-testid="stMetricLabel"] {
     border: 1px solid var(--border-subtle);
     background: var(--bg-subtle);
     color: var(--text-secondary);
+    transition: transform 0.2s ease;
 }
 
 .lupa-item.ativo {
@@ -562,14 +801,16 @@ div[data-testid="stMetricLabel"] {
     color: var(--ok-text);
 }
 
-/* Barras de Limite Normativo */
 .gauge-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     padding: 14px 18px;
     margin-bottom: 10px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+    animation: fadeSlideUp 0.35s ease both;
 }
 
 .gauge-header {
@@ -592,7 +833,7 @@ div[data-testid="stMetricLabel"] {
 .gauge-bar-fill {
     height: 100%;
     border-radius: var(--radius-pill);
-    transition: width 0.45s ease;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 hr {
@@ -613,20 +854,21 @@ hr {
     font-weight: 600 !important;
     background: transparent !important;
     border: 1px solid transparent !important;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
 }
 
 [data-testid="stSidebarNav"] ul li div a:hover {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     color: var(--text-primary) !important;
     border-color: var(--border-subtle) !important;
+    transform: translateX(3px) !important;
 }
 
 [data-testid="stSidebarNav"] ul li div a[aria-current="page"] {
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     color: var(--text-primary) !important;
     font-weight: 700 !important;
-    border-color: var(--border-strong) !important;
+    border-color: var(--glass-border) !important;
     box-shadow: var(--shadow-sm) !important;
 }
 
@@ -639,6 +881,7 @@ hr {
     padding: 5px !important;
     border-radius: var(--radius-lg) !important;
     border: 1px solid var(--border-subtle) !important;
+    backdrop-filter: var(--glass-blur) !important;
 }
 
 .stTabs [data-baseweb="tab"] {
@@ -650,6 +893,7 @@ hr {
     font-size: 0.9rem !important;
     border: none !important;
     background: transparent !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
 }
 
 .stTabs [data-baseweb="tab"]:hover {
@@ -663,7 +907,7 @@ hr {
 .stTabs [aria-selected="true"] {
     color: var(--text-primary) !important;
     font-weight: 700 !important;
-    background: var(--bg-surface) !important;
+    background: var(--glass-bg-strong) !important;
     box-shadow: var(--shadow-sm) !important;
 }
 
@@ -671,12 +915,15 @@ hr {
    FICHA DO PRODUTO, BADGES E METAS DE REDUÇÃO
    ========================================================== */
 .product-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
     padding: 18px 20px;
     margin: 14px 0 16px 0;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+    animation: fadeSlideUp 0.35s ease both;
 }
 
 .product-card-header {
@@ -771,12 +1018,15 @@ hr {
 }
 
 .meta-card {
-    background: var(--bg-surface);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--alert-border);
     border-radius: var(--radius-lg);
     padding: 15px 18px;
     margin-bottom: 10px;
     box-shadow: var(--shadow-sm);
+    animation: fadeSlideUp 0.35s ease both;
 }
 
 .meta-card-title {
@@ -803,8 +1053,8 @@ hr {
 }
 
 .sidebar-kpi-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     padding: 12px 14px;
     margin-top: 12px;
@@ -816,7 +1066,7 @@ hr {
     display: flex;
     justify-content: space-between;
     padding: 5px 0;
-    border-bottom: 1px solid var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
     color: var(--text-secondary);
 }
 
@@ -829,15 +1079,24 @@ hr {
 }
 
 /* ==========================================================
-   CARTÕES DE HISTÓRICO (SUAVES E LEGÍVEIS NO CELULAR)
+   CARTÕES DE HISTÓRICO
    ========================================================== */
 .history-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
     padding: 16px 18px;
     margin-bottom: 12px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeSlideUp 0.3s ease both;
+}
+
+.history-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .history-card.card-ok {
@@ -926,6 +1185,22 @@ hr {
         padding-bottom: 2.5rem !important;
     }
 
+    .fixed-hud-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width: 100%;
+        border-radius: var(--radius-lg);
+        padding: 9px 12px;
+        margin-bottom: 12px;
+        font-size: 0.78rem;
+        gap: 6px 10px;
+    }
+
+    .hud-sep {
+        display: none;
+    }
+
     h1 {
         font-size: 1.48rem !important;
         line-height: 1.2 !important;
@@ -973,7 +1248,8 @@ hr {
 
     .product-card,
     .history-card,
-    .lupa-box {
+    .lupa-box,
+    .ai-extract-card {
         padding: 14px 16px !important;
         border-radius: var(--radius-lg) !important;
     }

@@ -206,18 +206,33 @@ def buscar_auditorias_similares(
         return encontrados
 
 
-def contar_auditorias() -> dict[str, int]:
-    """Resumo rápido de contagens para badges na barra lateral."""
+def contar_auditorias() -> dict:
+    """Resumo global de auditorias, taxas de aprovação/reprovação e selos emitidos."""
     registros = listar_historico()
     total = len(registros)
     aprovados = sum(1 for r in registros if r["Status_Codigo"] == "SEM_LUPA")
     reprovados = sum(1 for r in registros if r["Status_Codigo"] == "LUPA_OBRIGATORIA")
     isentos = sum(1 for r in registros if r["Status_Codigo"] == "ISENTO")
+
+    selos_acucar = sum(1 for r in registros if "acucar" in r["Alertas"])
+    selos_gordura = sum(1 for r in registros if "gordura" in r["Alertas"])
+    selos_sodio = sum(1 for r in registros if "sodio" in r["Alertas"])
+    total_selos = selos_acucar + selos_gordura + selos_sodio
+
+    taxa_sucesso = round(((aprovados + isentos) / total) * 100.0) if total else 0
+    taxa_falha = round((reprovados / total) * 100.0) if total else 0
+
     return {
         "total": total,
         "aprovados": aprovados,
         "reprovados": reprovados,
         "isentos": isentos,
+        "taxa_sucesso": taxa_sucesso,
+        "taxa_falha": taxa_falha,
+        "selos_acucar": selos_acucar,
+        "selos_gordura": selos_gordura,
+        "selos_sodio": selos_sodio,
+        "total_selos": total_selos,
     }
 
 

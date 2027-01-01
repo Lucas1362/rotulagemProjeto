@@ -17,44 +17,65 @@ from core.anvisa import (
 
 CSS_MODO_ESCURO = """
 :root {
-    --bg-app: #121417;
-    --bg-surface: #1B1F24;
-    --bg-subtle: #232830;
-    --bg-hover: #2D333D;
+    --bg-app: #101318;
+    --bg-mesh-1: rgba(45, 68, 86, 0.34);
+    --bg-mesh-2: rgba(74, 58, 46, 0.24);
+    --bg-mesh-3: rgba(42, 72, 62, 0.24);
+
+    --glass-bg: rgba(24, 28, 35, 0.72);
+    --glass-bg-strong: rgba(30, 35, 44, 0.86);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+
+    --bg-surface: rgba(26, 30, 37, 0.82);
+    --bg-subtle: rgba(36, 42, 52, 0.78);
+    --bg-hover: rgba(49, 57, 70, 0.86);
+    --bg-input: rgba(34, 40, 49, 0.88);
+
     --text-primary: #F5F7FA;
     --text-secondary: #C5CCD8;
     --text-muted: #9AA3B2;
-    --brand-primary: #3A4250;
-    --brand-hover: #4A5466;
+    --brand-primary: #3C4556;
+    --brand-hover: #4C576B;
     --brand-on: #FFFFFF;
-    --border-subtle: #313742;
-    --border-strong: #464F5E;
-    --header-bg: rgba(18, 20, 23, 0.92);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
-    --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45);
+    --border-subtle: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.19);
+    --header-bg: rgba(16, 19, 24, 0.76);
+    --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
 
     --ok-bar: #4CB983;
     --ok-text: #C2F3DA;
-    --ok-bg: #162C22;
-    --ok-border: #2F664B;
+    --ok-bg: rgba(22, 46, 35, 0.84);
+    --ok-border: rgba(76, 185, 131, 0.35);
 
     --alert-bar: #E06C75;
     --alert-text: #FCD0D4;
-    --alert-bg: #33191B;
-    --alert-border: #7A343A;
+    --alert-bg: rgba(54, 24, 28, 0.84);
+    --alert-border: rgba(224, 108, 117, 0.36);
 
     --warn-bar: #DDA94B;
     --warn-text: #F8E3B5;
-    --warn-bg: #302614;
-    --warn-border: #755924;
+    --warn-bg: rgba(50, 39, 19, 0.84);
+    --warn-border: rgba(221, 169, 75, 0.35);
 }
 
-/* Fundo geral e texto legível de alto contraste em todo o app */
-html, body, .stApp,
+/* Fundo geral com mesh suave e texto de alto contraste */
+html, body,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
 [data-testid="stBottom"] {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.stApp {
     background-color: var(--bg-app) !important;
+    background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-mesh-1) 0%, transparent 48%),
+        radial-gradient(circle at 88% 16%, var(--bg-mesh-2) 0%, transparent 45%),
+        radial-gradient(circle at 52% 92%, var(--bg-mesh-3) 0%, transparent 50%) !important;
+    background-attachment: fixed !important;
     color: var(--text-primary) !important;
 }
 
@@ -297,6 +318,72 @@ def carregar_css(tema: str = "claro") -> None:
         blocos.append(CSS_MODO_ESCURO)
     if blocos:
         st.markdown(f"<style>{''.join(blocos)}</style>", unsafe_allow_html=True)
+
+
+def renderizar_hud_auditorias(resumo: dict) -> None:
+    """Renderiza barra flutuante fixa com total de auditorias, taxas de sucesso/falha e selos."""
+    total = int(resumo.get("total", 0))
+    taxa_ok = int(resumo.get("taxa_sucesso", 0))
+    taxa_falha = int(resumo.get("taxa_falha", 0))
+    selos = int(resumo.get("total_selos", 0))
+    s_ac = int(resumo.get("selos_acucar", 0))
+    s_gd = int(resumo.get("selos_gordura", 0))
+    s_sd = int(resumo.get("selos_sodio", 0))
+
+    detalhe_selos = (
+        f"({s_ac} Aç · {s_gd} Gord · {s_sd} Sód)"
+        if selos > 0
+        else "(nenhum)"
+    )
+
+    bloco = f"""
+    <div class="fixed-hud-bar" title="Resumo acumulado das auditorias salvas">
+        <span class="hud-item">
+            <span class="hud-dot neutral"></span>
+            <span class="hud-label">Auditorias:</span>
+            <span class="hud-value">{total}</span>
+        </span>
+        <span class="hud-sep"></span>
+        <span class="hud-item">
+            <span class="hud-dot ok"></span>
+            <span class="hud-label">Sucesso:</span>
+            <span class="hud-value hud-ok">{taxa_ok}%</span>
+        </span>
+        <span class="hud-sep"></span>
+        <span class="hud-item">
+            <span class="hud-dot alert"></span>
+            <span class="hud-label">Com lupa:</span>
+            <span class="hud-value hud-alert">{taxa_falha}%</span>
+        </span>
+        <span class="hud-sep"></span>
+        <span class="hud-item">
+            <span class="hud-label">Selos:</span>
+            <span class="hud-value">{selos}</span>
+            <span class="hud-label">{detalhe_selos}</span>
+        </span>
+    </div>
+    """
+    renderizar_html(bloco)
+
+
+def html_loading_leitura(titulo: str = "Analisando rótulo nutricional...", subtitulo: str = "Identificando tipo de alimento, porção e nutrientes críticos") -> str:
+    """Retorna HTML limpo de um card animado em vidro para o carregamento da leitura."""
+    return "\n".join(
+        linha.strip()
+        for linha in f"""
+        <div class="loading-glass-card">
+            <div class="loading-header">
+                <span class="loading-pulse-dot"></span>
+                <span>{html.escape(titulo)}</span>
+            </div>
+            <div class="loading-sub">{html.escape(subtitulo)}</div>
+            <div class="loading-scan-track">
+                <div class="loading-scan-bar"></div>
+            </div>
+        </div>
+        """.splitlines()
+        if linha.strip()
+    )
 
 
 def renderizar_parecer_banner(status: str) -> None:

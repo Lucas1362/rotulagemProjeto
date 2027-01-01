@@ -4,7 +4,7 @@ from pillow_heif import register_heif_opener
 
 from database.repository import contar_auditorias
 from services.extractor import obter_api_key
-from ui.components import carregar_css, renderizar_html
+from ui.components import carregar_css, renderizar_html, renderizar_hud_auditorias
 from views import auditoria, base_legal, historico
 
 load_dotenv()
@@ -25,6 +25,8 @@ paginas = [
     st.Page(base_legal.render, title="Base Legal ANVISA", url_path="base-legal"),
 ]
 
+resumo = contar_auditorias()
+
 with st.sidebar:
     st.markdown("### NutriAudit")
     st.caption("Auditoria ANVISA • RDC 429 / IN 75")
@@ -38,29 +40,23 @@ with st.sidebar:
 
     leitura_ativa = bool(obter_api_key(st.secrets))
     if leitura_ativa:
-        st.markdown(
-            '<span class="status-pill badge-ok">Leitura automática: Ativa</span>',
-            unsafe_allow_html=True,
-        )
+        renderizar_html('<span class="status-pill badge-ok">Leitura automática: Ativa</span>')
     else:
-        st.markdown(
-            '<span class="status-pill badge-warn">Leitura automática: Indisponível</span>',
-            unsafe_allow_html=True,
-        )
+        renderizar_html('<span class="status-pill badge-warn">Leitura automática: Indisponível</span>')
 
-    resumo = contar_auditorias()
     renderizar_html(
         f"""
         <div class="sidebar-kpi-box">
-            <div class="sidebar-kpi-row"><span>Auditados</span><strong>{resumo['total']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Aprovados</span><strong style="color:var(--ok-text);">{resumo['aprovados']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Reprovados</span><strong style="color:var(--alert-text);">{resumo['reprovados']}</strong></div>
-            <div class="sidebar-kpi-row"><span>Isentos</span><strong style="color:var(--warn-text);">{resumo['isentos']}</strong></div>
+            <div class="sidebar-kpi-row"><span>Auditorias</span><strong>{resumo['total']}</strong></div>
+            <div class="sidebar-kpi-row"><span>Sucesso</span><strong style="color:var(--ok-text);">{resumo['taxa_sucesso']}% ({resumo['aprovados'] + resumo['isentos']})</strong></div>
+            <div class="sidebar-kpi-row"><span>Com lupa</span><strong style="color:var(--alert-text);">{resumo['taxa_falha']}% ({resumo['reprovados']})</strong></div>
+            <div class="sidebar-kpi-row"><span>Selos emitidos</span><strong>{resumo['total_selos']}</strong></div>
         </div>
         """
     )
 
 carregar_css(st.session_state.tema_ui)
+renderizar_hud_auditorias(resumo)
 
 navegacao = st.navigation(paginas)
 navegacao.run()
