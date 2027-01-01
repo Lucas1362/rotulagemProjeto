@@ -317,15 +317,34 @@ def renderizar_parecer_banner(status: str) -> None:
         )
 
 
+def renderizar_resumo_imagem_esquerda(extracao: dict) -> None:
+    """Exibe abaixo da imagem apenas o tipo do alimento identificado e a porção."""
+    tipo = html.escape(str(extracao.get("tipo_alimento") or "Sólido"))
+    unid_porcao = "mL" if tipo == "Líquido" else "g"
+    porcao = float(extracao.get("porcao_gramas", 0.0))
+
+    bloco = f"""
+    <div class="ai-mini-strip">
+        <div class="ai-extract-cell">
+            <span>Tipo do alimento</span>
+            <strong>{tipo}</strong>
+        </div>
+        <div class="ai-extract-cell">
+            <span>Porção</span>
+            <strong>{porcao:.1f} {unid_porcao}</strong>
+        </div>
+    </div>
+    """
+    renderizar_html(bloco)
+
+
 def renderizar_resumo_extracao_ia(extracao: dict) -> None:
-    """Exibe no painel esquerdo o resumo estruturado do que o aplicativo leu na imagem."""
+    """Exibe acima da conferência na coluna direita as demais informações identificadas."""
     nome = html.escape(str(extracao.get("nome_do_alimento") or "Produto Não Identificado"))
     categoria = html.escape(str(extracao.get("categoria") or "Outros"))
-    tipo = html.escape(str(extracao.get("tipo_alimento") or "Sólido"))
     ean = str(extracao.get("codigo_barras") or "").strip()
     base_cod = str(extracao.get("base_referencia") or "porcao")
     base_label = html.escape(LABELS_BASE_REFERENCIA.get(base_cod, base_cod))
-    unid_porcao = "mL" if tipo == "Líquido" else "g"
 
     confianca = str(extracao.get("confianca_leitura") or "media").lower()
     mapa_conf = {
@@ -335,7 +354,7 @@ def renderizar_resumo_extracao_ia(extracao: dict) -> None:
     }
     conf_txt, conf_cls = mapa_conf.get(confianca, ("Leitura automática", "badge-neutral"))
 
-    partes_meta = [categoria, tipo]
+    partes_meta = [f"Categoria: {categoria}"]
     if ean:
         partes_meta.append(f"Código {html.escape(ean)}")
     meta_str = " &bull; ".join(partes_meta)
@@ -360,10 +379,6 @@ def renderizar_resumo_extracao_ia(extracao: dict) -> None:
         <div class="ai-extract-title">{nome}</div>
         <div class="ai-extract-meta">{meta_str}</div>
         <div class="ai-extract-grid">
-            <div class="ai-extract-cell">
-                <span>Porção</span>
-                <strong>{float(extracao.get('porcao_gramas', 0.0)):.1f} {unid_porcao}</strong>
-            </div>
             <div class="ai-extract-cell">
                 <span>Açúcares Adic.</span>
                 <strong>{float(extracao.get('acucares_adicionados_g', 0.0)):.1f} g</strong>

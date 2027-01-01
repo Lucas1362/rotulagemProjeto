@@ -20,6 +20,7 @@ from ui.components import (
     renderizar_metas_reducao,
     renderizar_parecer_banner,
     renderizar_resumo_extracao_ia,
+    renderizar_resumo_imagem_esquerda,
 )
 
 
@@ -139,7 +140,7 @@ def render() -> None:
 
                     extracao_lida = st.session_state.get("extracao_api_bruta")
                     if extracao_lida:
-                        renderizar_resumo_extracao_ia(extracao_lida)
+                        renderizar_resumo_imagem_esquerda(extracao_lida)
 
                     label_extracao = (
                         "Ler rótulo novamente"
@@ -218,6 +219,10 @@ def render() -> None:
                 "ou escolha **Digitar manualmente**."
             )
             return
+
+        extracao_lida = st.session_state.get("extracao_api_bruta")
+        if extracao_lida:
+            renderizar_resumo_extracao_ia(extracao_lida)
 
         st.subheader("Conferência dos Dados")
 
