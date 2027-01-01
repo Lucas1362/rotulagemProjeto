@@ -15,6 +15,7 @@ from ui.components import (
     gerar_laudo_markdown,
     renderizar_barras_auditoria,
     renderizar_ficha_produto,
+    renderizar_html,
     renderizar_lupa_frontal,
     renderizar_metas_reducao,
     renderizar_parecer_banner,
@@ -35,7 +36,6 @@ def _resetar_auditoria(limpar_foto: bool = False) -> None:
 def _rascunho_vazio() -> dict:
     return {
         "nome_do_alimento": "",
-        "marca": "",
         "categoria": "Outros",
         "codigo_barras": "",
         "tipo_alimento": "Sólido",
@@ -54,46 +54,53 @@ def _rascunho_vazio() -> dict:
 
 def _status_painel_imagem() -> tuple[str, str]:
     if "parecer_auditoria" in st.session_state:
-        return "Parecer gerado", "badge-ok"
+        return "Parecer pronto", "badge-ok"
     if "rascunho_auditoria" in st.session_state:
-        return "Dados extraídos", "badge-neutral"
+        return "Informações lidas", "badge-neutral"
     if st.session_state.get("imagem_ativa_bytes"):
-        return "Pronto para extrair", "badge-warn"
-    return "Sem imagem", "badge-neutral"
+        return "Pronto para leitura", "badge-warn"
+    return "Aguardando foto", "badge-neutral"
 
 
 def render() -> None:
     st.title("Auditoria de Rótulos")
-    st.caption("Conformidade de Rotulagem Nutricional Frontal — ANVISA (RDC nº 429/2020 e IN nº 75/2020).")
+    st.caption(
+        "Verificação de Rotulagem Nutricional Frontal conforme a ANVISA (RDC nº 429/2020 e IN nº 75/2020)."
+    )
 
     api_key = obter_api_key(st.secrets)
 
     if "chave_foto" not in st.session_state:
         st.session_state.chave_foto = 0
 
-    col_esq, col_dir = st.columns([1.0, 1.65], gap="large")
+    col_esq, col_dir = st.columns([1.2, 1.6], gap="large")
 
     # ==========================================================
-    # COLUNA ESQUERDA (FIXA): IMAGEM EM PROCESSAMENTO + ENTRADA
+    # COLUNA ESQUERDA (PAINEL VERTICAL FIXO): IMAGEM + LEITURA
     # ==========================================================
     with col_esq:
         st.markdown('<div class="sticky-preview-marker"></div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-kicker">Painel do Rótulo</div>', unsafe_allow_html=True)
 
         modo = st.radio(
-            "Modo de auditoria",
-            ["Imagem (IA)", "Manual"],
+            "Como deseja preencher?",
+            ["Foto do rótulo", "Digitar manualmente"],
             horizontal=True,
             key="modo_auditoria_principal",
         )
 
-        if modo == "Imagem (IA)":
+        if modo == "Foto do rótulo":
             if not api_key:
                 st.warning(
-                    "Defina `API_KEY_GEMINI` no `.env` ou Streamlit Secrets para extrair imagens. "
-                    "O modo **Manual** funciona sem chave."
+                    "A leitura automática por foto ainda não está ativada neste ambiente. "
+                    "Você pode usar a opção **Digitar manualmente**."
                 )
             else:
-                usar_camera = st.toggle("Usar câmera do dispositivo", value=False, key="toggle_camera_mobile")
+                usar_camera = st.toggle(
+                    "Usar câmera do celular",
+                    value=False,
+                    key="toggle_camera_mobile",
+                )
 
                 if usar_camera:
                     foto = st.camera_input(
@@ -119,34 +126,32 @@ def render() -> None:
                 status_txt, status_cls = _status_painel_imagem()
 
                 if img_bytes:
-                    st.markdown(
+                    renderizar_html(
                         f"""
                         <div class="preview-panel-header">
                             <span>Rótulo em análise</span>
                             <span class="status-pill {status_cls}">{status_txt}</span>
                         </div>
-                        """,
-                        unsafe_allow_html=True,
+                        """
                     )
                     imagem = Image.open(io.BytesIO(img_bytes))
                     st.image(imagem, use_container_width=True)
 
-                    extracao_api = st.session_state.get("extracao_api_bruta")
-                    if extracao_api:
-                        renderizar_resumo_extracao_ia(extracao_api)
+                    extracao_lida = st.session_state.get("extracao_api_bruta")
+                    if extracao_lida:
+                        renderizar_resumo_extracao_ia(extracao_lida)
 
                     label_extracao = (
-                        "Reextrair com IA"
+                        "Ler rótulo novamente"
                         if "rascunho_auditoria" in st.session_state
-                        else "Extrair dados com IA"
+                        else "Extrair informações"
                     )
                     if st.button(label_extracao, type="primary", use_container_width=True):
-                        with st.spinner("Lendo tabela nutricional e identificando produto..."):
+                        with st.spinner("Lendo tabela nutricional e identificando o produto..."):
                             try:
                                 extraido = extrair_tabela_nutricional(imagem, api_key)
                                 dados_extraidos = {
                                     "nome_do_alimento": extraido.nome_do_alimento,
-                                    "marca": extraido.marca,
                                     "categoria": extraido.categoria,
                                     "codigo_barras": extraido.codigo_barras,
                                     "tipo_alimento": extraido.tipo_alimento_sugerido,
@@ -167,52 +172,50 @@ def render() -> None:
                                     st.session_state.get("rascunho_versao", 0) + 1
                                 )
                                 st.session_state.pop("parecer_auditoria", None)
-                                st.toast("Dados extraídos! Confira os valores ao lado.")
+                                st.toast("Informações extraídas! Confira os valores ao lado.")
                                 st.rerun()
                             except ValidationError:
-                                st.error("Não foi possível ler a tabela. Tente uma foto mais nítida.")
+                                st.error("Não foi possível ler a tabela. Tente enviar uma foto mais nítida.")
                             except Exception as e:
                                 msg = str(e)
                                 if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
-                                    st.error("Limite temporário da API Gemini atingido. Aguarde instantes.")
+                                    st.error("Muitas leituras seguidas. Aguarde alguns instantes e tente novamente.")
                                 else:
-                                    st.error(f"Erro ao processar a imagem: {e}")
+                                    st.error("Não foi possível concluir a leitura desta imagem. Tente novamente.")
 
-                    if st.button("Trocar / remover imagem", use_container_width=True):
+                    if st.button("Trocar ou remover foto", use_container_width=True):
                         _resetar_auditoria(limpar_foto=True)
                         st.rerun()
                 else:
-                    st.markdown(
+                    renderizar_html(
                         """
                         <div class="preview-placeholder">
-                            A imagem do rótulo ficará fixada aqui durante toda a conferência e emissão do parecer.
+                            A foto do rótulo e as informações lidas ficarão fixadas aqui enquanto você confere o resultado.
                         </div>
-                        """,
-                        unsafe_allow_html=True,
+                        """
                     )
         else:
-            st.markdown(
+            renderizar_html(
                 """
                 <div class="preview-placeholder">
-                    <strong>Modo Manual</strong><br>
-                    Preencha os nutrientes ao lado para validar ou simular reformulações sem precisar de foto.
+                    <strong>Preenchimento manual</strong><br>
+                    Informe os nutrientes ao lado para verificar as lupas ou simular alterações na receita.
                 </div>
-                """,
-                unsafe_allow_html=True,
+                """
             )
             if "rascunho_auditoria" not in st.session_state:
                 st.session_state.rascunho_auditoria = _rascunho_vazio()
                 st.session_state.rascunho_versao = st.session_state.get("rascunho_versao", 0) + 1
 
     # ==========================================================
-    # COLUNA DIREITA: REVISÃO SIMPLIFICADA + PARECER
+    # COLUNA DIREITA: CONFERÊNCIA SIMPLIFICADA + PARECER
     # ==========================================================
     with col_dir:
         rascunho = st.session_state.get("rascunho_auditoria")
         if not rascunho:
             st.info(
-                "Envie ou fotografe o rótulo à esquerda e clique em **Extrair dados com IA**, "
-                "ou alterne para o modo **Manual**."
+                "Envie ou fotografe o rótulo à esquerda e clique em **Extrair informações**, "
+                "ou escolha **Digitar manualmente**."
             )
             return
 
@@ -220,7 +223,9 @@ def render() -> None:
 
         confianca = rascunho.get("confianca_leitura", "manual")
         if confianca == "baixa":
-            st.warning("Leitura com confiança baixa — confira os valores diretamente no rótulo ao lado.")
+            st.warning(
+                "Confiança do aplicativo: **Baixa**. Confira os números diretamente na foto ao lado antes de gerar o parecer."
+            )
 
         similares = buscar_auditorias_similares(
             produto=rascunho.get("nome_do_alimento", ""),
@@ -231,7 +236,7 @@ def render() -> None:
             itens_sim = " • ".join(
                 f"#{s['ID']} {s['Produto']} ({s['Situacao']})" for s in similares
             )
-            st.caption(f"Já existe no histórico: {itens_sim}")
+            st.caption(f"Registro semelhante no histórico: {itens_sim}")
 
         bases_opcoes = list(LABELS_BASE_REFERENCIA.keys())
         base_atual = rascunho.get("base_referencia", "porcao")
@@ -249,6 +254,7 @@ def render() -> None:
 
         versao_form = st.session_state.get("rascunho_versao", 0)
         with st.form(f"form_revisao_nutricional_{versao_form}"):
+            st.markdown('<div class="section-kicker">1. Produto e Classificação</div>', unsafe_allow_html=True)
             c_nome, c_tipo = st.columns([2.2, 1])
             nome = c_nome.text_input(
                 "Produto",
@@ -261,6 +267,14 @@ def render() -> None:
                 index=idx_tipo,
                 horizontal=True,
             )
+
+            produto_isento = st.checkbox(
+                "Produto isento de lupa (in natura ou ingrediente puro — RDC 429)",
+                value=bool(rascunho.get("isento", False)),
+            )
+
+            st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-kicker">2. Nutrientes Críticos</div>', unsafe_allow_html=True)
 
             n1, n2 = st.columns(2)
             porcao = n1.number_input(
@@ -290,55 +304,45 @@ def render() -> None:
                 value=float(rascunho.get("sodio_mg", 0.0)),
             )
 
-            produto_isento = st.checkbox(
-                "Produto isento de lupa (in natura ou ingrediente puro — RDC 429)",
-                value=bool(rascunho.get("isento", False)),
-            )
-
-            with st.expander("Detalhes opcionais (marca, categoria, EAN, observações)"):
+            st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
+            with st.expander("Informações adicionais (categoria, código de barras, observações)"):
                 d1, d2 = st.columns(2)
-                marca = d1.text_input(
-                    "Marca",
-                    value=rascunho.get("marca", ""),
-                    placeholder="Opcional",
-                )
-                categoria = d2.selectbox("Categoria", CATEGORIAS_PRODUTO, index=idx_cat)
-
-                d3, d4 = st.columns(2)
-                codigo_barras = d3.text_input(
-                    "Código de barras (EAN)",
+                categoria = d1.selectbox("Categoria", CATEGORIAS_PRODUTO, index=idx_cat)
+                codigo_barras = d2.text_input(
+                    "Código de barras",
                     value=rascunho.get("codigo_barras", ""),
                     placeholder="Opcional",
                 )
-                base_referencia = d4.selectbox(
-                    "Base lida na tabela",
+
+                d3, d4 = st.columns(2)
+                base_referencia = d3.selectbox(
+                    "Coluna lida na tabela",
                     options=bases_opcoes,
                     index=idx_base,
                     format_func=lambda x: LABELS_BASE_REFERENCIA[x],
                 )
-
-                d5, d6 = st.columns(2)
-                carboidratos = d5.number_input(
+                carboidratos = d4.number_input(
                     "Carboidratos (g)",
                     min_value=0.0,
                     step=0.1,
                     value=float(rascunho.get("carboidratos_g", 0.0)),
                 )
-                motivo_isencao = d6.text_input(
+
+                motivo_isencao = st.text_input(
                     "Motivo da isenção",
                     value=rascunho.get("motivo_isencao", ""),
-                    placeholder="Se isento",
+                    placeholder="Preencha apenas se o produto for isento",
                 )
 
                 observacoes = st.text_area(
                     "Observações",
                     value=rascunho.get("observacoes", ""),
                     height=68,
-                    placeholder="Notas da leitura ou do auditor...",
+                    placeholder="Anotações importantes sobre o rótulo...",
                 )
 
             validar = st.form_submit_button(
-                "Gerar Parecer Regulatório",
+                "Gerar Parecer",
                 type="primary",
                 use_container_width=True,
             )
@@ -355,7 +359,6 @@ def render() -> None:
                 )
                 dados_confirmados = {
                     "nome_do_alimento": nome.strip() or "Produto Não Identificado",
-                    "marca": marca.strip(),
                     "categoria": categoria,
                     "codigo_barras": codigo_barras.strip(),
                     "tipo_alimento": tipo_alimento,
@@ -373,7 +376,6 @@ def render() -> None:
                 st.session_state.rascunho_auditoria.update(
                     {
                         "nome_do_alimento": dados_confirmados["nome_do_alimento"],
-                        "marca": dados_confirmados["marca"],
                         "categoria": dados_confirmados["categoria"],
                         "codigo_barras": dados_confirmados["codigo_barras"],
                         "tipo_alimento": tipo_alimento,
@@ -432,7 +434,6 @@ def render() -> None:
             ):
                 salvar_auditoria(
                     produto=dados["nome_do_alimento"],
-                    marca=dados["marca"],
                     categoria=dados["categoria"],
                     codigo_barras=dados["codigo_barras"],
                     tipo_alimento=dados["tipo_alimento"],
@@ -452,7 +453,7 @@ def render() -> None:
                     observacoes=dados["observacoes"],
                 )
                 st.session_state.parecer_auditoria["salvo"] = True
-                st.toast("Auditoria registrada no histórico!")
+                st.toast("Auditoria salva no histórico!")
                 st.rerun()
 
         with b2:
@@ -467,7 +468,7 @@ def render() -> None:
         e1, e2 = st.columns(2)
         with e1:
             st.download_button(
-                "Exportar Laudo (.md)",
+                "Baixar Laudo (Texto)",
                 data=gerar_laudo_markdown(dados, resultado),
                 file_name=f"laudo_{nome_arquivo_base}.md",
                 mime="text/markdown",
@@ -475,7 +476,7 @@ def render() -> None:
             )
         with e2:
             st.download_button(
-                "Exportar Dados (.json)",
+                "Baixar Dados Completos",
                 data=gerar_laudo_json(dados, resultado),
                 file_name=f"laudo_{nome_arquivo_base}.json",
                 mime="application/json",

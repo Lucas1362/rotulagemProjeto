@@ -13,30 +13,28 @@ Você é um auditor técnico especialista em rotulagem nutricional da ANVISA (RD
 Analise a imagem do rótulo/embalagem e extraia os dados com rigor determinístico.
 
 REGRAS DE IDENTIFICAÇÃO DO PRODUTO:
-1. Identifique o nome específico do produto (ex.: "Biscoito Recheado Sabor Chocolate", "Iogurte Natural Integral"). Se a embalagem não mostrar o nome completo, infira a categoria mais precisa com base nos ingredientes ou contexto visual, sem inventar marcas.
-2. Extraia a marca/fabricante se estiver visível na embalagem; caso contrário, retorne string vazia "".
-3. Classifique `categoria` em EXATAMENTE uma destas opções: {", ".join(CATEGORIAS_PRODUTO)}.
-4. Classifique `tipo_alimento_sugerido` como "Sólido" ou "Líquido" conforme a unidade de medida da tabela nutricional (g -> Sólido, mL -> Líquido) ou natureza do alimento pronto para consumo.
-5. Avalie `indicio_isencao`: marque `true` apenas se houver forte indício de alimento isento de rotulagem nutricional frontal pela RDC 429/2020 (ex.: produto in natura, monoingrediente puro como sal, açúcar puro, azeite, óleo vegetal puro, manteiga sem adição de açúcares/sódio excessivo, água mineral, café torrado puro, ervas/especiarias). Em caso de dúvida, marque `false`. Se `true`, descreva brevemente o motivo em `motivo_isencao_sugerido`.
-6. Extraia `codigo_barras` (apenas dígitos EAN-8/EAN-13) se houver código de barras legível na imagem; senão retorne "".
+1. Identifique o nome genérico ou descrição específica do alimento (ex.: "Biscoito Recheado Sabor Chocolate", "Iogurte Natural Integral"), sem incluir nomes de marca ou fabricante.
+2. Classifique `categoria` em EXATAMENTE uma destas opções: {", ".join(CATEGORIAS_PRODUTO)}.
+3. Classifique `tipo_alimento_sugerido` como "Sólido" ou "Líquido" conforme a unidade de medida da tabela nutricional (g -> Sólido, mL -> Líquido) ou natureza do alimento pronto para consumo.
+4. Avalie `indicio_isencao`: marque `true` apenas se houver forte indício de alimento isento de rotulagem nutricional frontal pela RDC 429/2020 (ex.: produto in natura, monoingrediente puro como sal, açúcar puro, azeite, óleo vegetal puro, manteiga sem adição de açúcares/sódio excessivo, água mineral, café torrado puro, ervas/especiarias). Em caso de dúvida, marque `false`. Se `true`, descreva brevemente o motivo em `motivo_isencao_sugerido`.
+5. Extraia `codigo_barras` (apenas dígitos EAN-8/EAN-13) se houver código de barras legível na imagem; senão retorne "".
 
 REGRAS DA TABELA NUTRICIONAL:
-7. Prioridade de coluna:
+6. Prioridade de coluna:
    - Se existir coluna "Pronto para consumo" (produtos em pó/concentrados) na base 100g/100mL ou porção preparada, priorize-a e defina `base_referencia_lida = "pronto_para_consumo"`.
    - Caso contrário, se houver coluna para "100 g" ou "100 mL", extraia ESTRITAMENTE os valores dessa coluna, defina `porcao_gramas = 100` e `base_referencia_lida = "100g_100ml"`.
    - Caso contrário, extraia os valores da coluna da porção indicada na embalagem, informe o peso/volume numérico da porção em `porcao_gramas` e defina `base_referencia_lida = "porcao"`.
-8. Retorne números limpos, sem unidades:
+7. Retorne números limpos, sem unidades:
    - `sodio_mg` SEMPRE em miligramas (mg). Se o rótulo declarar sódio em gramas (g), converta multiplicando por 1000.
    - `gordura_saturada_g`, `acucares_adicionados_g` e `carboidratos_g` SEMPRE em gramas (g).
    - Se um nutriente não estiver declarado ou constar como "0", "0,0" ou "não contém", informe 0.
-9. Avalie `confianca_leitura` como "alta" (tabela nítida e completa), "media" (pequena ambiguidade ou nome inferido) ou "baixa" (foto borrada, cortada ou com reflexo).
-10. Em `observacoes_leitura`, registre uma nota curta e objetiva para o auditor (ex.: "Valores lidos da coluna 100g; marca não visível na foto." ou "Atenção: linha de açúcares adicionados ausente na tabela.").
+8. Avalie `confianca_leitura` como "alta" (tabela nítida e completa), "media" (pequena ambiguidade ou nome inferido) ou "baixa" (foto borrada, cortada ou com reflexo).
+9. Em `observacoes_leitura`, registre uma nota curta e objetiva em linguagem simples (ex.: "Valores lidos na coluna de 100 g." ou "Atenção: açúcares adicionados não apareceram na tabela.").
 """
 
 
 class DadosNutricionaisExtraidos(BaseModel):
     nome_do_alimento: str = Field(default="Produto Não Identificado")
-    marca: str = Field(default="")
     categoria: str = Field(default="Outros")
     tipo_alimento_sugerido: Literal["Sólido", "Líquido"] = Field(default="Sólido")
     indicio_isencao: bool = Field(default=False)
@@ -75,12 +73,8 @@ def obter_api_key(secrets_dict: dict | None = None) -> str | None:
 
 
 def sanitizar_dados_extraidos(dados: DadosNutricionaisExtraidos) -> DadosNutricionaisExtraidos:
-    """Higieniza e padroniza os dados retornados pelo modelo antes da revisão do auditor."""
+    """Higieniza e padroniza os dados retornados antes da conferência."""
     nome = (dados.nome_do_alimento or "").strip() or "Produto Não Identificado"
-    marca = (dados.marca or "").strip()
-    if marca.lower() in {"não identificada", "nao identificada", "desconhecida", "n/a", "none"}:
-        marca = ""
-
     categoria = dados.categoria if dados.categoria in CATEGORIAS_PRODUTO else "Outros"
 
     codigo_limpo = re.sub(r"\D", "", dados.codigo_barras or "")
@@ -102,7 +96,6 @@ def sanitizar_dados_extraidos(dados: DadosNutricionaisExtraidos) -> DadosNutrici
 
     return DadosNutricionaisExtraidos(
         nome_do_alimento=nome,
-        marca=marca,
         categoria=categoria,
         tipo_alimento_sugerido=dados.tipo_alimento_sugerido,
         indicio_isencao=bool(dados.indicio_isencao),

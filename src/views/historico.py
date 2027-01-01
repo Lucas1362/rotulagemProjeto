@@ -39,7 +39,6 @@ def _reconstruir_resultado(reg: dict) -> ResultadoAuditoria:
 def _reconstruir_dados_ficha(reg: dict) -> dict:
     return {
         "nome_do_alimento": reg["Produto"],
-        "marca": "" if reg["Marca"] == "—" else reg["Marca"],
         "categoria": reg["Categoria"],
         "codigo_barras": reg["Código de Barras"],
         "tipo_alimento": reg["Tipo"],
@@ -90,7 +89,7 @@ def render() -> None:
     f1, f2 = st.columns([2, 1.2])
     busca = f1.text_input(
         "Buscar produto",
-        placeholder="Nome, marca, categoria ou EAN...",
+        placeholder="Nome, categoria ou código de barras...",
     ).strip().lower()
 
     opcoes_status = [
@@ -111,7 +110,6 @@ def render() -> None:
     if busca:
         mascara_busca = (
             df_filtrado["Produto"].astype(str).str.lower().str.contains(busca, na=False)
-            | df_filtrado["Marca"].astype(str).str.lower().str.contains(busca, na=False)
             | df_filtrado["Categoria"].astype(str).str.lower().str.contains(busca, na=False)
             | df_filtrado["Código de Barras"].astype(str).str.lower().str.contains(busca, na=False)
         )
@@ -145,7 +143,6 @@ def render() -> None:
                 "ID",
                 "Data/Hora",
                 "Produto",
-                "Marca",
                 "Categoria",
                 "Tipo",
                 "Status",
@@ -180,7 +177,7 @@ def render() -> None:
 
             csv_bytes = df_filtrado[colunas_exibicao].to_csv(index=False).encode("utf-8-sig")
             st.download_button(
-                "Exportar Lista Filtrada (.csv)",
+                "Baixar Planilha (CSV)",
                 data=csv_bytes,
                 file_name="historico_auditorias_anvisa.csv",
                 mime="text/csv",
@@ -194,7 +191,7 @@ def render() -> None:
         else:
             registros_filtrados = df_filtrado.to_dict(orient="records")
             opcoes_ids = {
-                r["ID"]: f"#{r['ID']} — {r['Produto']} ({r['Marca']}) • {r['Situacao']} • {r['Data/Hora']}"
+                r["ID"]: f"#{r['ID']} — {r['Produto']} • {r['Situacao']} • {r['Data/Hora']}"
                 for r in registros_filtrados
             }
             id_selecionado = st.selectbox(
@@ -216,7 +213,7 @@ def render() -> None:
             col_dl1, col_dl2, col_del = st.columns([1, 1, 1])
             with col_dl1:
                 st.download_button(
-                    "Baixar Laudo (.md)",
+                    "Baixar Laudo (Texto)",
                     data=gerar_laudo_markdown(dados_ficha, resultado),
                     file_name=f"laudo_{reg['ID']}.md",
                     mime="text/markdown",
@@ -224,7 +221,7 @@ def render() -> None:
                 )
             with col_dl2:
                 st.download_button(
-                    "Baixar JSON (.json)",
+                    "Baixar Dados Completos",
                     data=gerar_laudo_json(dados_ficha, resultado),
                     file_name=f"laudo_{reg['ID']}.json",
                     mime="application/json",

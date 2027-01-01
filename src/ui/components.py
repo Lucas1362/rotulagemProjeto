@@ -17,70 +17,274 @@ from core.anvisa import (
 
 CSS_MODO_ESCURO = """
 :root {
-    --bg-app: #111214;
-    --bg-surface: #181A1D;
-    --bg-subtle: #202327;
-    --bg-hover: #2A2E33;
-    --text-primary: #F4F4F5;
-    --text-secondary: #A1A1AA;
-    --text-muted: #71717A;
-    --brand-primary: #E4E4E7;
-    --brand-hover: #D4D4D8;
-    --brand-on: #111214;
-    --border-subtle: #272A30;
-    --border-strong: #363A42;
-    --header-bg: rgba(17, 18, 20, 0.9);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --bg-app: #121417;
+    --bg-surface: #1B1F24;
+    --bg-subtle: #232830;
+    --bg-hover: #2D333D;
+    --text-primary: #F5F7FA;
+    --text-secondary: #C5CCD8;
+    --text-muted: #9AA3B2;
+    --brand-primary: #3A4250;
+    --brand-hover: #4A5466;
+    --brand-on: #FFFFFF;
+    --border-subtle: #313742;
+    --border-strong: #464F5E;
+    --header-bg: rgba(18, 20, 23, 0.92);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45);
 
-    --ok-bar: #4D9A72;
-    --ok-text: #A7DFC0;
-    --ok-bg: #15251D;
-    --ok-border: #254334;
+    --ok-bar: #4CB983;
+    --ok-text: #C2F3DA;
+    --ok-bg: #162C22;
+    --ok-border: #2F664B;
 
-    --alert-bar: #C96464;
-    --alert-text: #F2B5B5;
-    --alert-bg: #291819;
-    --alert-border: #4A2729;
+    --alert-bar: #E06C75;
+    --alert-text: #FCD0D4;
+    --alert-bg: #33191B;
+    --alert-border: #7A343A;
 
-    --warn-bar: #C49547;
-    --warn-text: #EBD2A0;
-    --warn-bg: #272115;
-    --warn-border: #463922;
+    --warn-bar: #DDA94B;
+    --warn-text: #F8E3B5;
+    --warn-bg: #302614;
+    --warn-border: #755924;
 }
 
-div[data-testid="stAlert"] {
-    background-color: var(--bg-surface) !important;
-    border-color: var(--border-strong) !important;
+/* Fundo geral e texto legível de alto contraste em todo o app */
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stBottom"] {
+    background-color: var(--bg-app) !important;
     color: var(--text-primary) !important;
 }
 
-div[data-testid="stDataFrame"] {
-    filter: invert(0.9) hue-rotate(180deg);
-    border-radius: 10px;
-    overflow: hidden;
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] em,
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+[data-testid="stWidgetLabel"] span,
+div[data-testid="stRadio"] label,
+div[data-testid="stRadio"] p,
+div[data-testid="stCheckbox"] label,
+div[data-testid="stCheckbox"] p,
+div[data-testid="stToggle"] label,
+div[data-testid="stToggle"] p {
+    color: var(--text-primary) !important;
 }
 
-svg, button[kind="header"] {
+[data-testid="stCaptionContainer"] p,
+small {
     color: var(--text-secondary) !important;
 }
 
+code {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    padding: 1px 6px !important;
+}
+
+/* Sidebar e barra superior totalmente legíveis */
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div {
+    background-color: #16191E !important;
+    border-right: 1px solid var(--border-subtle) !important;
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a span {
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stSidebarNav"] ul li div a[aria-current="page"] span,
+[data-testid="stSidebarNav"] ul li div a:hover span {
+    color: var(--text-primary) !important;
+}
+
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] svg,
+[data-testid="collapsedControl"] button,
+[data-testid="collapsedControl"] svg {
+    color: var(--text-primary) !important;
+    fill: currentColor !important;
+}
+
+/* Inputs, selects, placeholders e menus suspensos */
+input, textarea, select,
+div[data-baseweb="input"] > div,
+div[data-baseweb="base-input"],
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] svg {
+    color: var(--text-primary) !important;
+    fill: currentColor !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] ul,
+div[data-baseweb="menu"],
+div[data-baseweb="menu"] li {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="menu"] li:hover,
+div[data-baseweb="menu"] li[aria-selected="true"] {
+    background-color: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+/* File uploader e câmera */
+section[data-testid="stFileUploadDropzone"],
+section[data-testid="stFileUploadDropzone"] *,
+div[data-testid="stFileUploaderFile"],
+div[data-testid="stFileUploaderFile"] * {
+    color: var(--text-primary) !important;
+}
+
+section[data-testid="stFileUploadDropzone"] small {
+    color: var(--text-secondary) !important;
+}
+
+section[data-testid="stFileUploadDropzone"] button {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+}
+
+/* Botões +/- de campos numéricos */
 div[data-testid="stNumberInput"] button {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+}
+
+div[data-testid="stNumberInput"] button svg {
+    fill: var(--text-primary) !important;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] svg {
+    color: var(--text-primary) !important;
+    fill: currentColor !important;
+}
+
+/* Alertas (info, success, warning, error) com alto contraste */
+div[data-testid="stAlert"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] strong,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] li {
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {
+    background-color: var(--ok-bg) !important;
+    border-color: var(--ok-border) !important;
+}
+
+div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {
+    background-color: var(--alert-bg) !important;
+    border-color: var(--alert-border) !important;
+}
+
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
+    background-color: var(--warn-bg) !important;
+    border-color: var(--warn-border) !important;
+}
+
+div[data-testid="stToast"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Tabelas Markdown e DataFrames */
+div[data-testid="stDataFrame"] {
+    filter: invert(0.88) hue-rotate(180deg);
+}
+
+div[data-testid="stMarkdownContainer"] table {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
+}
+
+div[data-testid="stMarkdownContainer"] th {
     background-color: var(--bg-subtle) !important;
     color: var(--text-primary) !important;
     border-color: var(--border-subtle) !important;
 }
 
-div[data-testid="stMarkdownContainer"] table {
+div[data-testid="stMarkdownContainer"] td {
     color: var(--text-primary) !important;
     border-color: var(--border-subtle) !important;
 }
 
-div[data-testid="stMarkdownContainer"] th,
-div[data-testid="stMarkdownContainer"] td {
-    border-color: var(--border-subtle) !important;
+/* Preserva cores dos selos e cartões semânticos */
+.status-pill.badge-ok,
+.lupa-item.seguro {
+    color: var(--ok-text) !important;
+}
+
+.status-pill.badge-alert,
+.lupa-item.ativo,
+.meta-card-highlight {
+    color: var(--alert-text) !important;
+}
+
+.status-pill.badge-warn {
+    color: var(--warn-text) !important;
+}
+
+.status-pill.badge-neutral {
+    color: var(--text-secondary) !important;
 }
 """
+
+
+def renderizar_html(conteudo: str) -> None:
+    """Renderiza HTML no Streamlit sem indentação ou linhas vazias que virem bloco de código."""
+    limpo = "\n".join(linha.strip() for linha in conteudo.splitlines() if linha.strip())
+    st.markdown(limpo, unsafe_allow_html=True)
 
 
 def carregar_css(tema: str = "claro") -> None:
@@ -114,9 +318,8 @@ def renderizar_parecer_banner(status: str) -> None:
 
 
 def renderizar_resumo_extracao_ia(extracao: dict) -> None:
-    """Exibe no painel esquerdo o resumo estruturado do que a API extraiu da imagem."""
+    """Exibe no painel esquerdo o resumo estruturado do que o aplicativo leu na imagem."""
     nome = html.escape(str(extracao.get("nome_do_alimento") or "Produto Não Identificado"))
-    marca = html.escape(str(extracao.get("marca") or "Marca não identificada"))
     categoria = html.escape(str(extracao.get("categoria") or "Outros"))
     tipo = html.escape(str(extracao.get("tipo_alimento") or "Sólido"))
     ean = str(extracao.get("codigo_barras") or "").strip()
@@ -126,32 +329,32 @@ def renderizar_resumo_extracao_ia(extracao: dict) -> None:
 
     confianca = str(extracao.get("confianca_leitura") or "media").lower()
     mapa_conf = {
-        "alta": ("Confiança: Alta", "badge-ok"),
-        "media": ("Confiança: Média", "badge-warn"),
-        "baixa": ("Confiança: Baixa", "badge-alert"),
+        "alta": ("Confiança do aplicativo: Alta", "badge-ok"),
+        "media": ("Confiança do aplicativo: Média", "badge-warn"),
+        "baixa": ("Confiança do aplicativo: Baixa", "badge-alert"),
     }
-    conf_txt, conf_cls = mapa_conf.get(confianca, ("Leitura IA", "badge-neutral"))
+    conf_txt, conf_cls = mapa_conf.get(confianca, ("Leitura automática", "badge-neutral"))
 
-    partes_meta = [marca, categoria, tipo]
+    partes_meta = [categoria, tipo]
     if ean:
-        partes_meta.append(f"EAN {html.escape(ean)}")
+        partes_meta.append(f"Código {html.escape(ean)}")
     meta_str = " &bull; ".join(partes_meta)
 
-    rodape_itens = [f"<strong>Base lida:</strong> {base_label}"]
+    rodape_itens = [f"<strong>Base utilizada:</strong> {base_label}"]
     carb = float(extracao.get("carboidratos_g") or 0.0)
     if carb > 0:
         rodape_itens.append(f"<strong>Carboidratos:</strong> {carb:.1f} g")
     if extracao.get("isento"):
-        motivo = html.escape(str(extracao.get("motivo_isencao") or "Possível isenção RDC 429"))
+        motivo = html.escape(str(extracao.get("motivo_isencao") or "Possível isenção pela RDC 429"))
         rodape_itens.append(f"<strong>Isenção sugerida:</strong> {motivo}")
     obs = str(extracao.get("observacoes") or "").strip()
     if obs:
-        rodape_itens.append(f"<strong>Nota IA:</strong> {html.escape(obs)}")
+        rodape_itens.append(f"<strong>Observação da leitura:</strong> {html.escape(obs)}")
 
     bloco = f"""
     <div class="ai-extract-card">
         <div class="ai-extract-top">
-            <span class="ai-extract-label">Informações extraídas pela API</span>
+            <span class="ai-extract-label">Informações identificadas</span>
             <span class="status-pill {conf_cls}">{conf_txt}</span>
         </div>
         <div class="ai-extract-title">{nome}</div>
@@ -177,12 +380,11 @@ def renderizar_resumo_extracao_ia(extracao: dict) -> None:
         <div class="ai-extract-foot">{'<br>'.join(rodape_itens)}</div>
     </div>
     """
-    st.markdown(bloco, unsafe_allow_html=True)
+    renderizar_html(bloco)
 
 
 def renderizar_ficha_produto(dados: dict) -> None:
     nome = html.escape(str(dados.get("nome_do_alimento") or "Produto Não Identificado"))
-    marca = html.escape(str(dados.get("marca") or "Não informada"))
     categoria = html.escape(str(dados.get("categoria") or "Outros"))
     tipo = html.escape(str(dados.get("tipo_alimento") or "Sólido"))
     ean = html.escape(str(dados.get("codigo_barras") or "—"))
@@ -191,12 +393,12 @@ def renderizar_ficha_produto(dados: dict) -> None:
     confianca = str(dados.get("confianca_leitura") or "manual").lower()
 
     mapa_conf = {
-        "alta": ("Confiança IA: Alta", "badge-ok"),
-        "media": ("Confiança IA: Média", "badge-warn"),
-        "baixa": ("Confiança IA: Baixa", "badge-alert"),
-        "manual": ("Entrada Manual", "badge-neutral"),
+        "alta": ("Confiança do aplicativo: Alta", "badge-ok"),
+        "media": ("Confiança do aplicativo: Média", "badge-warn"),
+        "baixa": ("Confiança do aplicativo: Baixa", "badge-alert"),
+        "manual": ("Preenchimento manual", "badge-neutral"),
     }
-    conf_texto, conf_classe = mapa_conf.get(confianca, ("Leitura", "badge-neutral"))
+    conf_texto, conf_classe = mapa_conf.get(confianca, ("Leitura automática", "badge-neutral"))
 
     obs_html = ""
     observacoes = str(dados.get("observacoes") or "").strip()
@@ -206,27 +408,27 @@ def renderizar_ficha_produto(dados: dict) -> None:
     isencao_html = ""
     if dados.get("isento") and str(dados.get("motivo_isencao") or "").strip():
         motivo = html.escape(str(dados["motivo_isencao"]).strip())
-        isencao_html = f'<div class="product-note"><strong>Motivo da Isenção:</strong> {motivo}</div>'
+        isencao_html = f'<div class="product-note"><strong>Motivo da isenção:</strong> {motivo}</div>'
 
     bloco = f"""
     <div class="product-card">
         <div class="product-card-header">
             <div>
                 <div class="product-card-title">{nome}</div>
-                <div class="product-card-sub">Marca: <strong>{marca}</strong> &bull; Categoria: <strong>{categoria}</strong></div>
+                <div class="product-card-sub">Categoria: <strong>{categoria}</strong></div>
             </div>
             <span class="status-pill {conf_classe}">{conf_texto}</span>
         </div>
         <div class="product-meta-grid">
             <div class="product-meta-item"><span>Classificação</span><strong>{tipo}</strong></div>
-            <div class="product-meta-item"><span>Base Utilizada</span><strong>{base_label}</strong></div>
-            <div class="product-meta-item"><span>Código de Barras (EAN)</span><strong>{ean}</strong></div>
+            <div class="product-meta-item"><span>Base utilizada</span><strong>{base_label}</strong></div>
+            <div class="product-meta-item"><span>Código de barras</span><strong>{ean}</strong></div>
         </div>
         {isencao_html}
         {obs_html}
     </div>
     """
-    st.markdown(bloco, unsafe_allow_html=True)
+    renderizar_html(bloco)
 
 
 def renderizar_lupa_frontal(alertas: list[str], isento: bool) -> None:
@@ -248,7 +450,7 @@ def renderizar_lupa_frontal(alertas: list[str], isento: bool) -> None:
         </div>
     </div>
     """
-    st.markdown(bloco, unsafe_allow_html=True)
+    renderizar_html(bloco)
 
 
 def renderizar_barra_limite(nutriente: str, valor_atual: float, limite: float, unidade: str) -> None:
@@ -268,7 +470,7 @@ def renderizar_barra_limite(nutriente: str, valor_atual: float, limite: float, u
         </div>
     </div>
     """
-    st.markdown(bloco, unsafe_allow_html=True)
+    renderizar_html(bloco)
 
 
 def renderizar_barras_auditoria(resultado: ResultadoAuditoria) -> None:
@@ -316,7 +518,7 @@ def renderizar_metas_reducao(resultado: ResultadoAuditoria) -> None:
             """
         )
 
-    st.markdown("".join(cards_html), unsafe_allow_html=True)
+    renderizar_html("".join(cards_html))
 
 
 def renderizar_cartao_historico(reg: dict) -> None:
@@ -333,7 +535,6 @@ def renderizar_cartao_historico(reg: dict) -> None:
         pill_classe = "badge-alert"
 
     prod = html.escape(str(reg.get("Produto") or "Produto"))
-    marca = html.escape(str(reg.get("Marca") or "—"))
     cat = html.escape(str(reg.get("Categoria") or "Outros"))
     tipo = html.escape(str(reg.get("Tipo") or "Sólido"))
     status_txt = html.escape(str(reg.get("Status") or status_cod))
@@ -348,7 +549,7 @@ def renderizar_cartao_historico(reg: dict) -> None:
             <span class="status-pill {pill_classe}">{status_txt}</span>
         </div>
         <div class="history-card-sub">
-            {marca} &bull; {cat} &bull; {tipo}
+            {cat} &bull; {tipo}
         </div>
         <div class="history-card-metrics">
             <div class="history-metric-cell">
@@ -370,7 +571,7 @@ def renderizar_cartao_historico(reg: dict) -> None:
         </div>
     </div>
     """
-    st.markdown(bloco, unsafe_allow_html=True)
+    renderizar_html(bloco)
 
 
 def gerar_laudo_markdown(dados: dict, resultado: ResultadoAuditoria) -> str:
@@ -390,11 +591,10 @@ def gerar_laudo_markdown(dados: dict, resultado: ResultadoAuditoria) -> str:
         "",
         "## 1. Identificação do Produto",
         f"- **Produto:** {dados.get('nome_do_alimento', 'Produto Não Identificado')}",
-        f"- **Marca:** {dados.get('marca') or 'Não informada'}",
         f"- **Categoria:** {dados.get('categoria', 'Outros')}",
         f"- **Classificação:** {dados.get('tipo_alimento', 'Sólido')}",
-        f"- **Código de Barras (EAN):** {dados.get('codigo_barras') or 'Não informado'}",
-        f"- **Base de Referência:** {base_label} (porção: {dados.get('porcao', 0):.1f})",
+        f"- **Código de barras:** {dados.get('codigo_barras') or 'Não informado'}",
+        f"- **Base de referência:** {base_label} (porção: {dados.get('porcao', 0):.1f})",
         "",
         "## 2. Parecer Regulatório",
         f"- **Situação:** {status_label}",
@@ -437,7 +637,6 @@ def gerar_laudo_json(dados: dict, resultado: ResultadoAuditoria) -> str:
         "norma": "ANVISA RDC 429/2020 e IN 75/2020",
         "produto": {
             "nome": dados.get("nome_do_alimento"),
-            "marca": dados.get("marca", ""),
             "categoria": dados.get("categoria", "Outros"),
             "codigo_barras": dados.get("codigo_barras", ""),
             "tipo_alimento": dados.get("tipo_alimento"),
