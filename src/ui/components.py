@@ -121,33 +121,94 @@ small {
     color: var(--text-secondary) !important;
 }
 
-/* Botão primário com vidro neon suave */
+/* Botões nativos do Streamlit (todos os variants stBaseButton-*) */
 div.stButton > button[kind="primary"],
-div[data-testid="stFormSubmitButton"] > button {
+div[data-testid="stFormSubmitButton"] > button,
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.28) 0%, rgba(129, 140, 248, 0.30) 100%) !important;
+    color: #FFFFFF !important;
     border: 1px solid rgba(56, 189, 248, 0.50) !important;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
 }
 
 div.stButton > button[kind="primary"]:hover,
-div[data-testid="stFormSubmitButton"] > button:hover {
+div[data-testid="stFormSubmitButton"] > button:hover,
+button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.42) 0%, rgba(129, 140, 248, 0.44) 100%) !important;
     border-color: rgba(56, 189, 248, 0.80) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
 
-/* Rádios, checkboxes e toggles totalmente alinhados à paleta */
-div[data-baseweb="radio"] > div:first-child {
-    background-color: var(--bg-input) !important;
-    border-color: var(--border-strong) !important;
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-secondaryFormSubmit"],
+button[data-testid="stBaseButton-minimal"] {
+    background: var(--bg-subtle) !important;
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
 }
 
-div[data-baseweb="radio"] input:checked + div {
+button[data-testid="stBaseButton-secondary"] *,
+button[data-testid="stBaseButton-secondaryFormSubmit"] *,
+button[data-testid="stBaseButton-minimal"] * {
+    color: var(--text-primary) !important;
+    fill: currentColor !important;
+}
+
+button[data-testid="stBaseButton-secondary"]:hover,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+    background: rgba(56, 189, 248, 0.18) !important;
     border-color: var(--accent-line) !important;
 }
 
-div[data-testid="stCheckbox"] [data-baseweb="checkbox"] > span {
-    border-color: var(--border-strong) !important;
+/* Rádios, checkboxes e toggles totalmente alinhados à paleta escura */
+label[data-baseweb="radio"] > div:first-child {
+    background-color: #161F2D !important;
+    border: 2px solid #526580 !important;
+    box-shadow: none !important;
+}
+
+label[data-baseweb="radio"] > div:first-child > div {
+    background-color: transparent !important;
+}
+
+label[data-baseweb="radio"]:has(input:checked) > div:first-child {
+    background-color: rgba(56, 189, 248, 0.22) !important;
+    border: 2px solid #38BDF8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.30) !important;
+}
+
+label[data-baseweb="radio"]:has(input:checked) > div:first-child > div {
+    background-color: #38BDF8 !important;
+}
+
+/* Toggle switch (trilho sempre visível no escuro) */
+div[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-child {
+    background-color: #273447 !important;
+    border: 1px solid #4A5D78 !important;
+}
+
+div[data-testid="stToggle"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-child {
+    background-color: rgba(56, 189, 248, 0.55) !important;
+    border: 1px solid #38BDF8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.28) !important;
+}
+
+div[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-child > div {
+    background-color: #F3F6FC !important;
+}
+
+/* Checkbox padrão */
+div[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > span:first-of-type {
+    background-color: #161F2D !important;
+    border: 1.5px solid #526580 !important;
+}
+
+div[data-testid="stCheckbox"] label[data-baseweb="checkbox"]:has(input:checked) > span:first-of-type {
+    background-color: #38BDF8 !important;
+    border-color: #38BDF8 !important;
 }
 
 code {
@@ -285,7 +346,8 @@ div[data-testid="stCameraInput"] > div {
     color: var(--text-primary) !important;
 }
 
-section[data-testid="stFileUploadDropzone"] *,
+section[data-testid="stFileUploadDropzone"] span,
+section[data-testid="stFileUploadDropzone"] div,
 div[data-testid="stFileUploaderFile"],
 div[data-testid="stFileUploaderFile"] * {
     color: var(--text-primary) !important;
@@ -295,17 +357,32 @@ section[data-testid="stFileUploadDropzone"] small {
     color: var(--text-secondary) !important;
 }
 
+section[data-testid="stFileUploadDropzone"] svg {
+    fill: var(--text-secondary) !important;
+    color: var(--text-secondary) !important;
+}
+
+div[data-testid="stFileUploader"] button,
 section[data-testid="stFileUploadDropzone"] button,
 div[data-testid="stCameraInput"] button {
+    background: var(--bg-subtle) !important;
     background-color: var(--bg-subtle) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--border-strong) !important;
 }
 
+div[data-testid="stFileUploader"] button *,
+section[data-testid="stFileUploadDropzone"] button *,
+div[data-testid="stCameraInput"] button * {
+    color: var(--text-primary) !important;
+    fill: currentColor !important;
+}
+
+div[data-testid="stFileUploader"] button:hover,
 section[data-testid="stFileUploadDropzone"] button:hover,
 div[data-testid="stCameraInput"] button:hover {
     border-color: var(--accent-line) !important;
-    background-color: rgba(56, 189, 248, 0.18) !important;
+    background: rgba(56, 189, 248, 0.20) !important;
 }
 
 /* Expanders (details + summary + conteúdo interno) */
@@ -328,11 +405,24 @@ div[data-testid="stExpander"] svg {
     fill: currentColor !important;
 }
 
-/* Alertas (info, success, warning, error) */
+/* Alertas (info, success, warning, error) — limpa fundo branco interno */
 div[data-testid="stAlert"] {
     background: var(--glass-gradient) !important;
     border: 1px solid var(--glass-border) !important;
     color: var(--text-primary) !important;
+}
+
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlertContainer"],
+div[data-testid="stAlert"] [role="alert"],
+div[data-testid="stAlertContentInfo"],
+div[data-testid="stAlertContentSuccess"],
+div[data-testid="stAlertContentWarning"],
+div[data-testid="stAlertContentError"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 div[data-testid="stAlert"] p,
@@ -360,8 +450,9 @@ div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
 }
 
 div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {
-    background: rgba(18, 36, 54, 0.84) !important;
-    border-color: rgba(56, 189, 248, 0.36) !important;
+    background: rgba(18, 36, 56, 0.86) !important;
+    border-color: rgba(56, 189, 248, 0.38) !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.12) !important;
 }
 
 div[data-testid="stToast"] {
