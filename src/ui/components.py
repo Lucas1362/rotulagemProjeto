@@ -17,54 +17,74 @@ from core.anvisa import (
 
 CSS_MODO_ESCURO = """
 :root {
-    --bg-app: #101318;
-    --bg-mesh-1: rgba(45, 68, 86, 0.34);
-    --bg-mesh-2: rgba(74, 58, 46, 0.24);
-    --bg-mesh-3: rgba(42, 72, 62, 0.24);
+    color-scheme: dark !important;
+    --background-color: #0B0F17 !important;
+    --secondary-background-color: #141B26 !important;
+    --text-color: #F3F6FC !important;
+    --primary-color: #38BDF8 !important;
 
-    --glass-bg: rgba(24, 28, 35, 0.72);
-    --glass-bg-strong: rgba(30, 35, 44, 0.86);
-    --glass-border: rgba(255, 255, 255, 0.11);
-    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --bg-app: #0B0F17;
+    --bg-mesh-1: rgba(56, 189, 248, 0.16);
+    --bg-mesh-2: rgba(129, 140, 248, 0.14);
+    --bg-mesh-3: rgba(52, 211, 153, 0.11);
 
-    --bg-surface: rgba(26, 30, 37, 0.82);
-    --bg-subtle: rgba(36, 42, 52, 0.78);
-    --bg-hover: rgba(49, 57, 70, 0.86);
-    --bg-input: rgba(34, 40, 49, 0.88);
+    /* Vidro escuro reluzente com brilho sutil */
+    --glass-sheen-top: rgba(46, 58, 78, 0.56);
+    --glass-bg: rgba(20, 27, 38, 0.68);
+    --glass-sheen-bottom: rgba(15, 21, 31, 0.78);
+    --glass-bg-strong: rgba(24, 33, 47, 0.90);
+    --glass-border: rgba(148, 184, 232, 0.19);
+    --glass-border-hover: rgba(56, 189, 248, 0.42);
+    --glass-highlight: rgba(186, 224, 255, 0.16);
+    --glass-inner-ring: rgba(255, 255, 255, 0.05);
 
-    --text-primary: #F5F7FA;
-    --text-secondary: #C5CCD8;
-    --text-muted: #9AA3B2;
-    --brand-primary: #3C4556;
-    --brand-hover: #4C576B;
+    --bg-surface: rgba(20, 27, 38, 0.86);
+    --bg-subtle: rgba(29, 39, 54, 0.82);
+    --bg-hover: rgba(41, 54, 74, 0.88);
+    --bg-input: rgba(16, 22, 32, 0.92);
+
+    --text-primary: #F3F6FC;
+    --text-secondary: #C5D0E2;
+    --text-muted: #8E9CB3;
+
+    /* Acentos neon equilibrados (ciano/índigo suave) */
+    --accent-line: #38BDF8;
+    --accent-glow: rgba(56, 189, 248, 0.24);
+    --brand-primary: #2B3E56;
+    --brand-hover: #375070;
     --brand-on: #FFFFFF;
-    --border-subtle: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.19);
-    --header-bg: rgba(16, 19, 24, 0.76);
-    --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.32);
-    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
 
-    --ok-bar: #4CB983;
-    --ok-text: #C2F3DA;
-    --ok-bg: rgba(22, 46, 35, 0.84);
-    --ok-border: rgba(76, 185, 131, 0.35);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 184, 232, 0.28);
+    --header-bg: rgba(11, 15, 23, 0.78);
+    --shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.56);
 
-    --alert-bar: #E06C75;
-    --alert-text: #FCD0D4;
-    --alert-bg: rgba(54, 24, 28, 0.84);
-    --alert-border: rgba(224, 108, 117, 0.36);
+    /* Semânticas ANVISA com leve brilho neon controlado */
+    --ok-bar: #34D399;
+    --ok-text: #A7F3D0;
+    --ok-bg: rgba(16, 48, 38, 0.84);
+    --ok-border: rgba(52, 211, 153, 0.42);
+    --ok-glow: rgba(52, 211, 153, 0.18);
 
-    --warn-bar: #DDA94B;
-    --warn-text: #F8E3B5;
-    --warn-bg: rgba(50, 39, 19, 0.84);
-    --warn-border: rgba(221, 169, 75, 0.35);
+    --alert-bar: #FB7185;
+    --alert-text: #FECDD3;
+    --alert-bg: rgba(58, 22, 31, 0.84);
+    --alert-border: rgba(251, 113, 133, 0.44);
+    --alert-glow: rgba(251, 113, 133, 0.18);
+
+    --warn-bar: #FBBF24;
+    --warn-text: #FDE68A;
+    --warn-bg: rgba(54, 41, 18, 0.84);
+    --warn-border: rgba(251, 191, 36, 0.42);
 }
 
-/* Fundo geral com mesh suave e texto de alto contraste */
+/* Fundo geral com halos sutis neon-escuro */
 html, body,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
-[data-testid="stBottom"] {
+[data-testid="stBottom"],
+[data-testid="stMainBlockContainer"] {
     background-color: transparent !important;
     color: var(--text-primary) !important;
 }
@@ -72,13 +92,14 @@ html, body,
 .stApp {
     background-color: var(--bg-app) !important;
     background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-mesh-1) 0%, transparent 48%),
-        radial-gradient(circle at 88% 16%, var(--bg-mesh-2) 0%, transparent 45%),
-        radial-gradient(circle at 52% 92%, var(--bg-mesh-3) 0%, transparent 50%) !important;
+        radial-gradient(ellipse 52% 46% at 10% 8%, var(--bg-mesh-1) 0%, transparent 62%),
+        radial-gradient(ellipse 50% 44% at 90% 14%, var(--bg-mesh-2) 0%, transparent 60%),
+        radial-gradient(ellipse 58% 48% at 50% 94%, var(--bg-mesh-3) 0%, transparent 65%) !important;
     background-attachment: fixed !important;
     color: var(--text-primary) !important;
 }
 
+/* Textos gerais com alto contraste */
 [data-testid="stMarkdownContainer"] p,
 [data-testid="stMarkdownContainer"] li,
 [data-testid="stMarkdownContainer"] strong,
@@ -100,19 +121,49 @@ small {
     color: var(--text-secondary) !important;
 }
 
+/* Botão primário com vidro neon suave */
+div.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28) 0%, rgba(129, 140, 248, 0.30) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.50) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+div.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.42) 0%, rgba(129, 140, 248, 0.44) 100%) !important;
+    border-color: rgba(56, 189, 248, 0.80) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Rádios, checkboxes e toggles totalmente alinhados à paleta */
+div[data-baseweb="radio"] > div:first-child {
+    background-color: var(--bg-input) !important;
+    border-color: var(--border-strong) !important;
+}
+
+div[data-baseweb="radio"] input:checked + div {
+    border-color: var(--accent-line) !important;
+}
+
+div[data-testid="stCheckbox"] [data-baseweb="checkbox"] > span {
+    border-color: var(--border-strong) !important;
+}
+
 code {
     background-color: var(--bg-subtle) !important;
-    color: var(--text-primary) !important;
+    color: #7DD3FC !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 6px !important;
     padding: 1px 6px !important;
 }
 
-/* Sidebar e barra superior totalmente legíveis */
+/* Sidebar, Header e Toolbar (sem botões brancos perdidos) */
 section[data-testid="stSidebar"],
-section[data-testid="stSidebar"] > div {
-    background-color: #16191E !important;
-    border-right: 1px solid var(--border-subtle) !important;
+section[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] > div > div {
+    background-color: rgba(14, 19, 28, 0.88) !important;
+    border-right-color: var(--border-subtle) !important;
 }
 
 section[data-testid="stSidebar"] p,
@@ -127,6 +178,11 @@ section[data-testid="stSidebar"] h3 {
     color: var(--text-secondary) !important;
 }
 
+[data-testid="stSidebarNav"] ul li div a[aria-current="page"] {
+    border-color: rgba(56, 189, 248, 0.42) !important;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.14), inset 0 1px 0 var(--glass-highlight) !important;
+}
+
 [data-testid="stSidebarNav"] ul li div a[aria-current="page"] span,
 [data-testid="stSidebarNav"] ul li div a:hover span {
     color: var(--text-primary) !important;
@@ -134,21 +190,43 @@ section[data-testid="stSidebar"] h3 {
 
 header[data-testid="stHeader"] button,
 header[data-testid="stHeader"] svg,
+[data-testid="stToolbar"] button,
+[data-testid="stToolbar"] svg,
 [data-testid="collapsedControl"] button,
-[data-testid="collapsedControl"] svg {
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="stExpandSidebarButton"] svg {
     color: var(--text-primary) !important;
     fill: currentColor !important;
 }
 
-/* Inputs, selects, placeholders e menus suspensos */
+[data-testid="stMainMenuPopover"],
+[data-testid="stMainMenuPopover"] ul,
+[data-testid="stMainMenuPopover"] li,
+div[data-baseweb="tooltip"] > div {
+    background-color: #161E2B !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+}
+
+/* Inputs, Selects, Number Inputs e Dropdowns sem fundos brancos */
 input, textarea, select,
+div[data-baseweb="input"],
 div[data-baseweb="input"] > div,
 div[data-baseweb="base-input"],
+div[data-baseweb="select"],
 div[data-baseweb="select"] > div,
-div[data-baseweb="textarea"] {
-    background-color: var(--bg-subtle) !important;
+div[data-baseweb="select"] > div > div,
+div[data-baseweb="textarea"],
+div[data-baseweb="textarea"] > div,
+div[data-testid="stNumberInput"] > div,
+div[data-testid="stNumberInput"] > div > div {
+    background-color: var(--bg-input) !important;
     color: var(--text-primary) !important;
     border-color: var(--border-strong) !important;
+    caret-color: var(--accent-line) !important;
 }
 
 div[data-baseweb="select"] span,
@@ -169,18 +247,44 @@ div[data-baseweb="popover"] > div,
 div[data-baseweb="popover"] ul,
 div[data-baseweb="menu"],
 div[data-baseweb="menu"] li {
-    background-color: var(--bg-surface) !important;
+    background-color: #161E2B !important;
     color: var(--text-primary) !important;
 }
 
 div[data-baseweb="menu"] li:hover,
 div[data-baseweb="menu"] li[aria-selected="true"] {
-    background-color: var(--bg-hover) !important;
+    background-color: rgba(56, 189, 248, 0.16) !important;
+    color: #FFFFFF !important;
+}
+
+/* Botões +/- de campos numéricos */
+div[data-testid="stNumberInput"] button,
+button[data-testid="stNumberInputStepDown"],
+button[data-testid="stNumberInputStepUp"] {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+}
+
+div[data-testid="stNumberInput"] button:hover {
+    background-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+div[data-testid="stNumberInput"] button svg {
+    fill: var(--text-primary) !important;
+}
+
+/* Upload de foto e Câmera */
+div[data-testid="stFileUploader"],
+div[data-testid="stFileUploader"] > section,
+section[data-testid="stFileUploadDropzone"],
+div[data-testid="stCameraInput"],
+div[data-testid="stCameraInput"] > div {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-strong) !important;
     color: var(--text-primary) !important;
 }
 
-/* File uploader e câmera */
-section[data-testid="stFileUploadDropzone"],
 section[data-testid="stFileUploadDropzone"] *,
 div[data-testid="stFileUploaderFile"],
 div[data-testid="stFileUploaderFile"] * {
@@ -191,40 +295,43 @@ section[data-testid="stFileUploadDropzone"] small {
     color: var(--text-secondary) !important;
 }
 
-section[data-testid="stFileUploadDropzone"] button {
+section[data-testid="stFileUploadDropzone"] button,
+div[data-testid="stCameraInput"] button {
     background-color: var(--bg-subtle) !important;
     color: var(--text-primary) !important;
-    border-color: var(--border-strong) !important;
+    border: 1px solid var(--border-strong) !important;
 }
 
-/* Botões +/- de campos numéricos */
-div[data-testid="stNumberInput"] button {
-    background-color: var(--bg-surface) !important;
-    color: var(--text-primary) !important;
-    border-color: var(--border-strong) !important;
+section[data-testid="stFileUploadDropzone"] button:hover,
+div[data-testid="stCameraInput"] button:hover {
+    border-color: var(--accent-line) !important;
+    background-color: rgba(56, 189, 248, 0.18) !important;
 }
 
-div[data-testid="stNumberInput"] button svg {
-    fill: var(--text-primary) !important;
-}
-
-/* Expanders */
-div[data-testid="stExpander"] {
-    background-color: var(--bg-surface) !important;
-    border-color: var(--border-subtle) !important;
-}
-
+/* Expanders (details + summary + conteúdo interno) */
+div[data-testid="stExpander"],
+div[data-testid="stExpander"] details,
 div[data-testid="stExpander"] summary,
+div[data-testid="stExpanderDetails"] {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stExpander"] {
+    background: var(--glass-gradient) !important;
+    border-color: var(--glass-border) !important;
+}
+
 div[data-testid="stExpander"] summary *,
 div[data-testid="stExpander"] svg {
     color: var(--text-primary) !important;
     fill: currentColor !important;
 }
 
-/* Alertas (info, success, warning, error) com alto contraste */
+/* Alertas (info, success, warning, error) */
 div[data-testid="stAlert"] {
-    background-color: var(--bg-surface) !important;
-    border: 1px solid var(--border-strong) !important;
+    background: var(--glass-gradient) !important;
+    border: 1px solid var(--glass-border) !important;
     color: var(--text-primary) !important;
 }
 
@@ -236,29 +343,40 @@ div[data-testid="stAlert"] li {
 }
 
 div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {
-    background-color: var(--ok-bg) !important;
+    background: var(--ok-bg) !important;
     border-color: var(--ok-border) !important;
+    box-shadow: 0 0 18px var(--ok-glow) !important;
 }
 
 div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {
-    background-color: var(--alert-bg) !important;
+    background: var(--alert-bg) !important;
     border-color: var(--alert-border) !important;
+    box-shadow: 0 0 18px var(--alert-glow) !important;
 }
 
 div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
-    background-color: var(--warn-bg) !important;
+    background: var(--warn-bg) !important;
     border-color: var(--warn-border) !important;
 }
 
+div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {
+    background: rgba(18, 36, 54, 0.84) !important;
+    border-color: rgba(56, 189, 248, 0.36) !important;
+}
+
 div[data-testid="stToast"] {
-    background-color: var(--bg-surface) !important;
-    border: 1px solid var(--border-strong) !important;
+    background: var(--glass-bg-strong) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid rgba(56, 189, 248, 0.34) !important;
     color: var(--text-primary) !important;
 }
 
-/* Tabelas Markdown e DataFrames */
-div[data-testid="stDataFrame"] {
-    filter: invert(0.88) hue-rotate(180deg);
+/* Tabelas, DataFrames e Gráficos */
+div[data-testid="stDataFrame"],
+div[data-testid="stVegaLiteChart"] {
+    filter: invert(0.9) hue-rotate(180deg);
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
 }
 
 div[data-testid="stMarkdownContainer"] table {
@@ -280,15 +398,17 @@ div[data-testid="stMarkdownContainer"] td {
     border-color: var(--border-subtle) !important;
 }
 
-/* Preserva cores dos selos e cartões semânticos */
+/* Preserva e destaca cores semânticas e métricas */
 .status-pill.badge-ok,
-.lupa-item.seguro {
+.lupa-item.seguro,
+.hud-value.hud-ok {
     color: var(--ok-text) !important;
 }
 
 .status-pill.badge-alert,
 .lupa-item.ativo,
-.meta-card-highlight {
+.meta-card-highlight,
+.hud-value.hud-alert {
     color: var(--alert-text) !important;
 }
 
@@ -298,6 +418,15 @@ div[data-testid="stMarkdownContainer"] td {
 
 .status-pill.badge-neutral {
     color: var(--text-secondary) !important;
+}
+
+.fixed-hud-bar {
+    border-color: rgba(56, 189, 248, 0.30) !important;
+    box-shadow: var(--shadow-md), 0 0 20px rgba(56, 189, 248, 0.12), inset 0 1px 0 var(--glass-highlight) !important;
+}
+
+div[data-testid="stMetricDelta"] svg {
+    fill: currentColor !important;
 }
 """
 
